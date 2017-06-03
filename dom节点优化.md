@@ -62,3 +62,5 @@ dom节点和dom元素和文本节点：
 	
 	firstChild
 	firstElementChild
+
+jquery进行节点初始化对象，不要对同一对象多次进行$(#id)。
