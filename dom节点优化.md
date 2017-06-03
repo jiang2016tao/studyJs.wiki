@@ -54,3 +54,11 @@ window.onload = function(){
 	
 	
 };
+
+dom节点和dom元素和文本节点：
+        
+   childNodes -> 元素节点、文本节点
+	children -> 元素节点
+	
+	firstChild
+	firstElementChild
