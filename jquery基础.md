@@ -1,0 +1,11 @@
+jquery选择分类：  
+   id  
+   class  
+   tag  
+一些特殊的：  
+   $("a:first")  
+   $("tr:odd")  
+   $("div:visible")  
+还有一些高级的:  
+  $("[id*='target']")查找id以target为开头的dom节点。  
+jquery方法和js原生方法的比较，如何注意两者之间的使用，不能混用哦。  
