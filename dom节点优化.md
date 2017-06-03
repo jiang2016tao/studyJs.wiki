@@ -29,9 +29,10 @@ innerHTML 不要连续相加使用，可以采用零时js变量。
 	
 	console.timeEnd('hello');*/
     
-//chrome : dom方法要比innerHTML 性能要好    
-window.onload = function(){	
-	var oUl = document.getElementById('ul1');
+//chrome : dom方法要比innerHTML 性能要好
+
+    window.onload = function(){	
+        var oUl = document.getElementById('ul1');
 	
 	var str = '';
 	
@@ -64,3 +65,4 @@ dom节点和dom元素和文本节点：
 	firstElementChild
 
 jquery进行节点初始化对象，不要对同一对象多次进行$(#id)。
+
