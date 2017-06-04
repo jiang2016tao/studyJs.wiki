@@ -32,4 +32,21 @@ $.方法 : 工具方法，原生的JS也可以用
         $.each(aLi,function(index,elements){
         elements.innerHTML = index;
     });  
-这里的aLi 就是原生的js。[运动](https://github.com/jiang2016tao/studyJs/blob/master/webapp/js/move2.js)
+这里的aLi 就是原生的js。  
+jquery的事件：独立事件和通用事件  
+jquery的toggle事件（循环执行函数）
+
+    $('input').toggle(function(){
+         $('div').hide();
+         },function(){
+             $('div').show();
+     });  
+第一次执行第一个函数，第二次执行第二个函数，toggle可以有更多的函数传入。如：
+
+    $('input').toggle(function(){
+         alert(1);
+         },function(){
+              alert(2);
+         },function(){
+              alert(3);
+    })
