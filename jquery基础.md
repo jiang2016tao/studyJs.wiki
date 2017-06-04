@@ -50,3 +50,27 @@ jquery的toggle事件（循环执行函数）
          },function(){
               alert(3);
     })
+  
+jquery动画  
+常见动画效果：fadeIn(),fadeOut(),slideDown(),slideUp()  
+复杂效果：animate（），stop（）
+
+    $('div').hover(function(){
+         $(this).stop().animate({
+              width : 300,
+              height : '300px'
+		
+		});
+	
+	},function(){
+	
+	
+		$(this).stop().animate({
+		
+			width : 200,
+			height : '200px'
+		
+		});
+	
+	});
+
