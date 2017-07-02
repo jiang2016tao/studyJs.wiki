@@ -33,4 +33,12 @@ UI元素状态伪类
 这样一来就把页面中禁用的文本框应用了一个不同的样式。那么对于其他几个用法是一样的，这里就不在讲述。IE6-8不支持":checked",":enabled",":disabled"这三种选择器。 
 #文字样式   
 text-shadow设置文字阴影，可以设置多层。  
-文字描边-webkit-text-stroke
+文字描边-webkit-text-stroke  
+media响应式设计  
+border-radius设置圆角。各个圆角的单独设置。
+绘制椭圆：
+
+       border-radius:100px/150px
+
+      
+前面是x轴半径，后面是y轴半径。
