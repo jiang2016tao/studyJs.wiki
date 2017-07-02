@@ -30,4 +30,7 @@ UI元素状态伪类
 
 			input[type="text"]:disabled {border:1px solid #999;background-color: #fefefe;}
 		
-这样一来就把页面中禁用的文本框应用了一个不同的样式。那么对于其他几个用法是一样的，这里就不在讲述。IE6-8不支持":checked",":enabled",":disabled"这三种选择器。
+这样一来就把页面中禁用的文本框应用了一个不同的样式。那么对于其他几个用法是一样的，这里就不在讲述。IE6-8不支持":checked",":enabled",":disabled"这三种选择器。 
+#文字样式   
+text-shadow设置文字阴影，可以设置多层。  
+文字描边-webkit-text-stroke
