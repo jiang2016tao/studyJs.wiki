@@ -21,4 +21,13 @@ CSS中有如下四种伪元素选择器：
 
        3）before:在某个元素之前插入一些内容；
 
-       4）after: 在某个元素之后插入一些内容；
+       4）after: 在某个元素之后插入一些内容；  
+
+UI元素状态伪类
+
+我们把":enabled",":disabled",":checked"伪类称为UI元素状态伪类，这些主要是针对于HTML中的Form元素操作，最常见的比如我们"type="text"有enable和disabled两种状态，前者为可写状态后者为不可状态；另外"type="radio"和"type="checkbox""有"checked"和"unchecked"两种状态。来看两个实例，比如说你想将"disabled"的文本框与别的文本框区别出来，你就可以这样应用  
+
+
+			input[type="text"]:disabled {border:1px solid #999;background-color: #fefefe;}
+		
+这样一来就把页面中禁用的文本框应用了一个不同的样式。那么对于其他几个用法是一样的，这里就不在讲述。IE6-8不支持":checked",":enabled",":disabled"这三种选择器。
