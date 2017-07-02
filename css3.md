@@ -12,3 +12,12 @@ E[attr|="value"]：指定了属性名，并且属性值是value或者以“value
       2）通用子类型元素过滤器：E:nth-of-type（顺序过滤）和E:nth-last-of-type(n)(逆序过滤)  
       3）特定位置的子元素：E:first-child,E:last-child,E:first-of-type,E:last-of-type  
       4）特定状态的元素：E:root（根节点）、E:only-child（独子元素）、E:only-of-type（独子类型元素）和E:empty（孤节点）  
+CSS中有如下四种伪元素选择器：
+
+       1）first-line:为某个元素的第一行文字使用样式；
+
+       2）first-letter:为某个元素中的文字的首字母或第一个字使用样式；
+
+       3）before:在某个元素之前插入一些内容；
+
+       4）after: 在某个元素之后插入一些内容；
