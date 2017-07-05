@@ -41,4 +41,5 @@ border-radius设置圆角。各个圆角的单独设置。
        border-radius:100px/150px
 
       
-前面是x轴半径，后面是y轴半径。
+前面是x轴半径，后面是y轴半径。  
+transform里的ratate、skew、scale和trantranslate属性，都是由matrix(a,b,c,d,e,f) 矩阵函数来实现的。注意IE上使用矩阵函数和Google的不一样。
