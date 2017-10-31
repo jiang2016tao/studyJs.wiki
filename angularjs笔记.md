@@ -3,7 +3,6 @@ ng-bind-html和ng-bind从字面意就可以看出来，前者可以针对html的
 还有往往下拉框显示，需要对象的多个属性值的组合，使用例子如下：  
 
     
-<ui-select-choices repeat="subSystem in subSystems | propsFilter: {subSystemName: $select.search,subSystemId:$select.search}">
-                        <div ng-bind-html="subSystem.subSystemName+'(' + subSystem.subSystemId + ')' | highlight: $select.search"
-                             style="display:inline-block;"></div>
-                    </ui-select-choices>    
+<ui-select-choices repeat="subSystem in subSystems | propsFilter:{subSystemName:$select.search,subSystemId:$select.search}">
+         <div ng-bind-html="subSystem.subSystemName+'('+subSystem.subSystemId+')'|highlight:$select.search"style="display:inline-block;"></div>
+</ui-select-choices>    
