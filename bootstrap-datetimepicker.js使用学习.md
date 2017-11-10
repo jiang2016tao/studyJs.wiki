@@ -36,3 +36,4 @@ if(stratT.val()){
 ```js
 stratT.data("DateTimePicker").date(starttime);  
 ```
+在使用data("DateTimePicker")这样的时候，一定是要在被初始化后进行（例如本文的第一段代码）。
