@@ -19,4 +19,5 @@ var f = (function () {
     })();
     var result = f(1,2,3)(4,5)();
     console.log("结果"+result)  
-```
+```  
+这个还是会有些问题，一定要有个空的()。arguments.callee可以参考https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Functions/arguments/callee
