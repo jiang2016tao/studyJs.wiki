@@ -49,4 +49,5 @@ ng-bind-html和ng-bind从字面意就可以看出来，前者可以针对html的
 
         return out;
     };  
-```
+```  
+这里我知道propsFilter: {subSystemName: $select.search,subSystemId:$select.search}后面是跟的过滤的条件，但是item需要过滤的集合是如何传入的呢？$select.search是绑定搜索输入框的。
