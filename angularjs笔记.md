@@ -7,4 +7,46 @@ ng-bind-html和ng-bind从字面意就可以看出来，前者可以针对html的
 </ui-select-choices>    
 ```  
 # angularjs过滤器  
-基础知识，参考http://www.runoob.com/angularjs/angularjs-filters.html
+基础知识，参考http://www.runoob.com/angularjs/angularjs-filters.html  
+实例代码：  
+```html
+<ui-select ng-model="selectSubSystem.selected" theme="select2" on-select="selectSubSystem()">
+                    <ui-select-match placeholder="选择子系统">
+                        {{selectSubSystem.selected.subSystemName}}({{selectSubSystem.selected.subSystemId}})
+                        <i class="glyphicon glyphicon-menu-down wing"></i>
+                    </ui-select-match>
+                    <ui-select-choices repeat="subSystem in subSystems | propsFilter: {subSystemName: $select.search,subSystemId:$select.search}">
+                        <div ng-bind-html="subSystem.subSystemName+'(' + subSystem.subSystemId + ')'"
+                             style="display:inline-block;"></div>
+                    </ui-select-choices>
+                </ui-select>  
+```  
+```js  
+.filter('propsFilter', function () {
+    //过滤
+    return function (items, props) {
+        var out = [];
+
+        if (angular.isArray(items)) {
+            items.forEach(function (item) {
+                var itemMatches = false;
+                var keys = Object.keys(props);
+                for (var i = 0; i < keys.length; i++) {
+                    var prop = keys[i];
+                    var text = props[prop].toLowerCase();
+                    if (item[prop].toString().toLowerCase().indexOf(text) !== -1) {
+                        itemMatches = true;
+                        break;
+                    }
+                }
+                if (itemMatches) {
+                    out.push(item);
+                }
+            });
+        } else {
+            out = items;
+        }
+
+        return out;
+    };  
+```
