@@ -5,4 +5,6 @@ ng-bind-html和ng-bind从字面意就可以看出来，前者可以针对html的
 <ui-select-choices repeat="subSystem in subSystems | propsFilter:{subSystemName:$select.search,subSystemId:$select.search}">
          <div ng-bind-html="subSystem.subSystemName+'('+subSystem.subSystemId+')'|highlight:$select.search"style="display:inline-block;"></div>
 </ui-select-choices>    
-```
+```  
+# angularjs过滤器  
+基础知识，参考http://www.runoob.com/angularjs/angularjs-filters.html
