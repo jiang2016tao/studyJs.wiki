@@ -51,10 +51,10 @@ inline：指定对象为内联元素。
 block：指定对象为块元素。  
 list-item：指定对象为列表项目。  
 inline-block：指定对象为内联块元素。（CSS2）  
-table：指定对象作为块元素级的表格。类同于html标签<table>（CSS2）  
-inline-table：指定对象作为内联元素级的表格。类同于html标签<table>（CSS2）  
-table-caption：指定对象作为表格标题。类同于html标签<caption>（CSS2）  
-table-cell：指定对象作为表格单元格。类同于html标签<td>（CSS2）  
+table：指定对象作为块元素级的表格。类同于html标签\<table\>（CSS2）  
+inline-table：指定对象作为内联元素级的表格。类同于html标签\<table\>（CSS2）  
+table-caption：指定对象作为表格标题。类同于html标签\<caption\>（CSS2）  
+table-cell：指定对象作为表格单元格。类同于html标签\<td\>（CSS2）  
 table-row：指定对象作为表格行。类同于html标签<tr>（CSS2）  
 table-row-group：指定对象作为表格行组。类同于html标签<tbody>（CSS2）  
 table-column：指定对象作为表格列。类同于html标签<col>（CSS2）  
