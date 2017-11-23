@@ -84,4 +84,4 @@ initial;
 unset;  
 #### display: inline  
 inline也是 CSS 1 提出的属性，它主要用来设置行内元素属性，设置了该属性之后设置高度、宽度都无效，<code style="color:red">同时text-align属性设置也无效，但是设置了line-height会让inline元素居中</code>  
-练习https://segmentfault.com/a/1190000009636727里的inline的例子。
+练习[link]https://segmentfault.com/a/1190000009636727[link]里的inline的例子。
