@@ -55,3 +55,4 @@ ng-bind-html和ng-bind从字面意就可以看出来，前者可以针对html的
 ```html  
 <div ng-click="showHide($event,$index)" showClick>
 ```  
+可以通过$($event.target).closest('div')这样来获取节点
