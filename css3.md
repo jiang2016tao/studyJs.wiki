@@ -44,6 +44,8 @@ border-radius设置圆角。各个圆角的单独设置。
 前面是x轴半径，后面是y轴半径。  
 transform里的ratate、skew、scale和trantranslate属性，都是由matrix(a,b,c,d,e,f) 矩阵函数来实现的。注意IE上使用矩阵函数和Google的不一样。  
 ## display使用  
+参考文献：https://segmentfault.com/a/1190000009636727  
+https://developer.mozilla.org/en-US/docs/Web/CSS/display
 ### display的值有：  
 none：隐藏对象。与visibility属性的hidden值不同，其不为被隐藏的对象保留其物理空间  
 
@@ -68,3 +70,15 @@ flexbox：将对象作为弹性伸缩盒显示。（伸缩盒过渡版本）（C
 inline-flexbox：将对象作为内联块级弹性伸缩盒显示。（伸缩盒过渡版本）（CSS3）  
 flex：将对象作为弹性伸缩盒显示。（伸缩盒最新版本）（CSS3）  
 inline-flex：将对象作为内联块级弹性伸缩盒显示。（伸缩盒最新版本）（CSS3）  
+grid;  
+inline-grid;  
+ruby;  
+ruby-base;
+ruby-text;  
+ruby-base-container;  
+ruby-text-container;  
+contents;  
+run-in;  
+inherit;  
+initial;  
+unset;  
