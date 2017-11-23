@@ -4,4 +4,4 @@ Welcome to the studyJs wiki!
 <font color="#FF0000">test</font>
 %%  
 
-<font color="#ff0000">red test</font>
+<font color=#ff0000>red test</font>
