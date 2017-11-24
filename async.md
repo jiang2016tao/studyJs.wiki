@@ -29,7 +29,7 @@ callback(null, $scope.selectedGraph);
 }]);
 ```  
 第二种是使用了angularjs的，这个时候我去只用第一种方法就会报错。  
-这个是在github框架官网上看到的源码例子：  
+这个是在github框架官网上看到的源码例子（这里有些使用说明参考<https://caolan.github.io/async/docs.html#waterfall>）：  
 ```js
 async.waterfall([
     function(callback) {
