@@ -15,4 +15,17 @@ function (callback) {
     callback(0)
 }]);  
 ```  
+另一种是这样的：  
+```js
+async.waterfall([
+function (callback) {
+//重置模态窗口
+windowReSet();
+callback(null, $scope.selectedGraph);
+},
+function (callback) {
+    /*……**/
+callback(null, $scope.selectedGraph);
+}]);
+```  
 
