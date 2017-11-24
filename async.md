@@ -1,0 +1,1 @@
+项目中使用的同步js框架async<https://github.com/caolan/async>
