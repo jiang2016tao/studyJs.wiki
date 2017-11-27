@@ -5,3 +5,5 @@ Welcome to the studyJs wiki!
 %%  
 
 <font color=#ff0000>red test</font>
+/*
+*/
