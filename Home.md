@@ -7,3 +7,5 @@ Welcome to the studyJs wiki!
 <font color=#ff0000>red test</font>
 /*
 */
+
+js局部变量和全局变量同名问题
