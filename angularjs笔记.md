@@ -7,7 +7,7 @@ ng-bind-html和ng-bind从字面意就可以看出来，前者可以针对html的
          <div ng-bind-html="subSystem.subSystemName+'('+subSystem.subSystemId+')'|highlight:$select.search"style="display:inline-block;"></div>
 </ui-select-choices>    
 ```  
-## ng-init  
+## <code>ng-init</code>  
 这个是可以在任意标签声明变量赋值的，但是为什么我声明一个对象数组，就是不会显示，郁闷。代码如下：   
 ```html
 <!DOCTYPE html>
