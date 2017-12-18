@@ -32,7 +32,7 @@ ng-bind-html和ng-bind从字面意就可以看出来，前者可以针对html的
 </html>
 ```  
 <code>
-  这里是对象数组的声明中英文符号的问题引起的。
+  这里是对象数组的声明中英文符号的问题引起的。  
 </code>
 # angularjs过滤器  
 基础知识，参考http://www.runoob.com/angularjs/angularjs-filters.html  
