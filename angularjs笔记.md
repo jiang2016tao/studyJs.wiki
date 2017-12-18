@@ -49,7 +49,11 @@ ui-select的使用可以参考：https://github.com/angular-ui/ui-select/wiki/ui
 <code>
   这里是对象数组的声明中英文符号的问题引起的。  
 </code>  
-
+  
+## ng-repeat  
+指令用于循环输出指定次数的 HTML 元素。注意是带html标签的。  
+参考：http://www.runoob.com/angularjs/ng-ng-repeat.html  
+个人认为应该与repeat有所区别，上面的例子里有使用repeat的。  
 # angularjs过滤器  
 基础知识，参考http://www.runoob.com/angularjs/angularjs-filters.html  
 实例代码：  
