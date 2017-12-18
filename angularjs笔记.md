@@ -53,6 +53,15 @@ ui-select的使用可以参考：https://github.com/angular-ui/ui-select/wiki/ui
 ## ng-repeat  
 指令用于循环输出指定次数的 HTML 元素。注意是带html标签的。  
 参考：http://www.runoob.com/angularjs/ng-ng-repeat.html  
+里面还有一些特殊属性：  
+```html
+$index
+$first
+$last
+$middle
+even
+odd
+```
 个人认为应该与repeat有所区别，上面的例子里有使用repeat的。  
 ## ng-repeat-start和ng-repeat-end使用  
 参考：https://www.cnblogs.com/BGOnline/p/5980751.html  
