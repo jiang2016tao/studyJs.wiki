@@ -81,6 +81,12 @@ odd
                 </ui-select>  
 ```  
 ```js  
+## ng-class  
+三种使用方法：  
+1、通过$scope绑定（不推荐）  
+2、通过对象数组绑定  
+3、通过key/value键值对绑定  
+参考：http://blog.csdn.net/jumtre/article/details/50802136
 .filter('propsFilter', function () {
     //过滤
     return function (items, props) {
