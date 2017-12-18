@@ -65,6 +65,12 @@ odd
 个人认为应该与repeat有所区别，上面的例子里有使用repeat的。  
 ## ng-repeat-start和ng-repeat-end使用  
 参考：https://www.cnblogs.com/BGOnline/p/5980751.html  
+## ng-class  
+三种使用方法：  
+1、通过$scope绑定（不推荐）  
+2、通过对象数组绑定  
+3、通过key/value键值对绑定  
+参考：http://blog.csdn.net/jumtre/article/details/50802136  
 # angularjs过滤器  
 基础知识，参考http://www.runoob.com/angularjs/angularjs-filters.html  
 实例代码：  
@@ -81,12 +87,6 @@ odd
                 </ui-select>  
 ```  
 ```js  
-## ng-class  
-三种使用方法：  
-1、通过$scope绑定（不推荐）  
-2、通过对象数组绑定  
-3、通过key/value键值对绑定  
-参考：http://blog.csdn.net/jumtre/article/details/50802136
 .filter('propsFilter', function () {
     //过滤
     return function (items, props) {
