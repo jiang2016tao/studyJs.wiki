@@ -7,6 +7,30 @@ ng-bind-html和ng-bind从字面意就可以看出来，前者可以针对html的
          <div ng-bind-html="subSystem.subSystemName+'('+subSystem.subSystemId+')'|highlight:$select.search"style="display:inline-block;"></div>
 </ui-select-choices>    
 ```  
+##ng-init  
+这个是可以在任意标签声明变量赋值的，但是为什么我声明一个对象数组，就是不会显示，郁闷。代码如下：   
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <script src="http://apps.bdimg.com/libs/angular.js/1.4.6/angular.min.js"></script>
+</head>
+<body>
+<div ng-app="">
+    <h1 ng-init="myText='Hello World222!'">{{myText}}</h1>
+
+    <p> ng-init 指令创建了 AngularJS 变量，你可以在应用中使用它。</p>
+
+    <div ng-init="sortList=[{name:‘首次告警时间’,value:0},{name:‘最近告警时间’,value:1},{name:‘告警级别’,value:2}]">
+        <select>
+            <option ng-repeat="item in sortList" value="item.value">item.name</option>
+        </select>
+    </div>
+</div>
+</body>
+</html>
+```
 # angularjs过滤器  
 基础知识，参考http://www.runoob.com/angularjs/angularjs-filters.html  
 实例代码：  
