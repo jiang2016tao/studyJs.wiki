@@ -7,6 +7,21 @@ ng-bind-html和ng-bind从字面意就可以看出来，前者可以针对html的
          <div ng-bind-html="subSystem.subSystemName+'('+subSystem.subSystemId+')'|highlight:$select.search"style="display:inline-block;"></div>
 </ui-select-choices>    
 ```  
+ui-select的使用可以参考：https://github.com/angular-ui/ui-select/wiki/ui-select  
+例如：我不想出现搜索框的，可以在标签里加search-enabled="false"。示例代码：  
+```html
+<ui-select ng-model="sort.selected" theme="select2" search-enabled="false" on-select="selectSort()">
+                        <ui-select-match placeholder="请选择">
+                            {{sort.selected.name}}
+                            <i class="glyphicon glyphicon-menu-down wing"></i>
+                        </ui-select-match>
+
+                        <ui-select-choices repeat="sortItem in sortList">
+                            {{sortItem.name}}
+                        </ui-select-choices>
+                    </ui-select>
+
+```
 ## <code>ng-init</code>  
 这个是可以在任意标签声明变量赋值的，但是为什么我声明一个对象数组，就是不会显示，郁闷。代码如下：   
 ```html
