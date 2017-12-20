@@ -73,4 +73,5 @@ $('.datepicker').datepicker({
                 loadMetricData($scope.graphId, 1);
             }, 9);
         });
-```
+```  
+此插件同样可以清除日期：$(dateInput).data("datepicker").clearDates();
