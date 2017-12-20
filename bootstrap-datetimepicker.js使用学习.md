@@ -36,4 +36,41 @@ if(stratT.val()){
 ```js
 stratT.data("DateTimePicker").date(starttime);  
 ```
-在使用data("DateTimePicker")这样的时候，一定是要在被初始化后进行（例如本文的第一段代码）。
+在使用data("DateTimePicker")这样的时候，一定是要在被初始化后进行（例如本文的第一段代码）。  
+插件的不同，今天同样遇到bootstrap-datepicker的另外一个插件，这个插件没有时分秒，只能有年月天。  
+## 另外的bootstrap-datepicker时间插件，git地址：https://github.com/uxsolutions/bootstrap-datepicker  
+此插件就只能是年月日，但是我想显示时分，最后还是通过事件的处理的。具体的事件和用法可以在git上面找到文档。  
+```js
+$('.datepicker').datepicker({
+            format: 'yyyy-mm-dd',
+            autoclose: true,
+            language: 'zh-CN',
+            disableTouchKeyboard: true,
+            todayHighlight: true,
+            clearBtn:true
+        }).on("hide",function(e){
+            var $obj=$(e.target).closest("input");
+            var key=$obj.attr("data-key"),flag=$obj.attr("data-time");
+            if(flag=="start"){
+                $obj.val($obj.val()+" 00:00");
+            }
+            if(flag=="end"){
+                $obj.val($obj.val()+" 23:59");
+            }
+            $scope.filterParam[key]=$obj.val();
+        });
+```  
+当时间框消失后来渲染文本框的值，这样来保证执行的顺序。其实最开始使用的是下面的方法来做的，但是怎么都渲染不上正确的值，所以就考虑可能是执行的顺序问题。可以自己讲两个事件方法写在一起，日志输出看看谁先谁后。  
+```js
+$('.datepicker').datepicker({
+            format: 'yyyy-mm-dd',
+            autoclose: true,
+            language: 'zh-CN',
+            disableTouchKeyboard: true,
+            todayHighlight: true
+        }).change(function (e) {
+            $timeout(function () {
+                loadMetricData($scope.graphId, 1);
+            }, 9);
+        });
+```
