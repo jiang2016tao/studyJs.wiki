@@ -88,3 +88,19 @@ inline也是 CSS 1 提出的属性，它主要用来设置行内元素属性，�
 #### display: list-item  
 此属性默认会把元素作为列表显示，要完全模仿列表的话还需要加上 list-style-position，list-style-type  
 练习<https://segmentfault.com/a/1190000009636727>里的list-item的例子。  
+## css清除浮动  
+父元素DIV里包含几个float的元素的子DIV，父元素的DIV的高度，不是几个子元素div高度的和。  
+```html
+<div>
+    <div style="width: 300px;height: 300px;float: left"></div>
+    <div style="width: 500px;height: 500px;float: right"></div>
+</div>
+```  
+这样父元素的高度肯定是不能覆盖子元素的高度的，需要再父元素设置overflow:hidden样式。例如：  
+```html
+<div style="overflow: hidden">
+    <div style="width: 300px;height: 300px;float: left"></div>
+    <div style="width: 500px;height: 500px;float: right"></div>
+</div>
+```  
+overflow:hidden属性相当于是让父级紧贴内容，这样即可紧贴其对象内内容（包括使用float的div盒子），从而实现了清除浮动。
