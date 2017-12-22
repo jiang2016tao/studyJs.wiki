@@ -1,5 +1,17 @@
 # 指令  
-指令基础知识详解参考：https://github.com/pablojim/highcharts-ng/pull/529  
+指令基础知识详解参考：http://www.jb51.net/article/83051.htm   
+link:function link(scope, iElement, iAttrs, controller) { ... }
+链接函数负责注册DOM事件和更新DOM。它是在模板被克隆之后执行的，它也是大部分指令逻辑代码编写的地方。  
+scope - 指令需要监听的作用域。  
+iElement - instance element - 指令所在的元素。只有在postLink函数中对元素的子元素进行操作才是安全的，因为那时它们才已经全部链接好。  
+iAttrs - instance attributes - 实例属性，一个标准化的、所有声明在当前元素上的属性列表，这些属性在所有链接函数间是共享的。  
+controller - 控制器实例，也就是当前指令通过require请求的指令direct2内部的controller。比如：direct2指令中的controller:function() 
+ 
+{this.addStrength = function(){}}，那么，在当前指令的link函数中，你就可以通过controller.addStrength进行调用了。  
+Pre-linking function 在子元素被链接前执行。不能用来进行DOM的变形，以防链接函数找不到正确的元素来链接。  
+Post-linking function 所有元素都被链接后执行    
+
+
 ng-bind-html和ng-bind从字面意就可以看出来，前者可以针对html的字符串，让浏览器解析，而后者只能是字符串，浏览器是直接显示的。  
 还有往往下拉框显示，需要对象的多个属性值的组合，使用例子如下：  
 ```html   
