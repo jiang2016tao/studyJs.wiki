@@ -36,8 +36,8 @@ ui-select的使用可以参考：https://github.com/angular-ui/ui-select/wiki/ui
 ```
 ## angularjs的$on、$emit、$broadcast  
 如何在作用域之间通信呢？  
-    1.创建一个单例服务，然后通过这个服务处理所有子作用域的通信。  
-    2.通过作用域中的事件处理通信。但是这种方法有一些限制；例如，你并不能广泛的将事件传播到所有监控的作用域中。你必须选择是否与父级作用域或者子作用域通信。  
+::1.创建一个单例服务，然后通过这个服务处理所有子作用域的通信。  
+::2.通过作用域中的事件处理通信。但是这种方法有一些限制；例如，你并不能广泛的将事件传播到所有监控的作用域中。你必须选择是否与父级作用域或者子作用域通信。  
 $on、$emit和$broadcast使得event、data在controller之间的传递变的简单。  
 $emit：子传父  传递event与data  
 $broadcast：父传子 child controller传递event与data  
