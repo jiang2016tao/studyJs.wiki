@@ -51,6 +51,32 @@ $on的方法中的event事件参数：
     event.stopPropagation()    一个防止事件进一步传播(冒泡/捕获)的函数(这只适用于使用`$emit`发出的事件)  
     event.preventDefault() 这个方法实际上不会做什么事，但是会设置`defaultPrevented`为true。直到事件监听器的实现者采取行动之前它才会检查`defaultPrevented`的值。  
     event.defaultPrevented 如果调用了`preventDefault`则为true  
+第一次在项目中见到使用方式：  
+$nbsp;$nbsp;$nbsp;$nbsp;1.在定义指令。  
+```js
+app.directive('onFinishRender', function ($timeout) {
+    return {
+        restrict: 'A',
+        link: function (scope, element, attr) {
+            if (scope.$last === true) {
+                $timeout(function () {
+                    scope.$emit('ngRepeatFinished')
+                })
+            }
+        }
+    }
+});
+```  
+$nbsp;$nbsp;$nbsp;$nbsp;2.在页面上使用指令。  
+```html
+on-finish-render="ngRepeatFinished" 
+```  
+$nbsp;$nbsp;$nbsp;$nbsp;3.在控制器中监听。  
+```js
+  $scope.$on('ngRepeatFinished', function (ngRepeatFinishedEvent) {
+            getUserName(-10);
+        });
+```
 ## <code>ng-init</code>  
 这个是可以在任意标签声明变量赋值的，但是为什么我声明一个对象数组，就是不会显示，郁闷。代码如下：   
 ```html
