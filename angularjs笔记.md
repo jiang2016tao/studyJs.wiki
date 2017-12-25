@@ -52,7 +52,7 @@ $on的方法中的event事件参数：
     event.preventDefault() 这个方法实际上不会做什么事，但是会设置`defaultPrevented`为true。直到事件监听器的实现者采取行动之前它才会检查`defaultPrevented`的值。  
     event.defaultPrevented 如果调用了`preventDefault`则为true  
 第一次在项目中见到使用方式：  
-$nbsp; $nbsp; $nbsp; $nbsp; 1.在定义指令。  
+&nbsp; &nbsp; &nbsp; &nbsp; 1.在定义指令。  
 ```js
 app.directive('onFinishRender', function ($timeout) {
     return {
@@ -67,11 +67,11 @@ app.directive('onFinishRender', function ($timeout) {
     }
 });
 ```  
-$nbsp; $nbsp; $nbsp; $nbsp; 2.在页面上使用指令。  
+&nbsp; &nbsp; &nbsp; &nbsp; 2.在页面上使用指令。  
 ```html
 on-finish-render="ngRepeatFinished" 
 ```  
-$nbsp; $nbsp; $nbsp;$ nbsp; 3.在控制器中监听。  
+&nbsp; &nbsp; &nbsp; &nbsp; 3.在控制器中监听。  
 ```js
   $scope.$on('ngRepeatFinished', function (ngRepeatFinishedEvent) {
             getUserName(-10);
