@@ -83,6 +83,18 @@ let {message:msg="hello world"}={};
     console.log(msg);
 ```
 对象现有方法的赋值类似对象属性赋值变量。  
+字符串的解构赋值：类似将字符串分割成数组了。
+```js
+let [a,b,c]="ABC";
+    console.log(a);
+    console.log(b);
+    console.log(c);
+```
+字符串属性的解构：类似将字符串当做对象了。
+```js
+let {length}="ABCD";
+    console.log(length);
+```
 在js文件中，到处模块，如果要到处多个使用export ,使用export default默认是一个文件只导出一个。  
 ES6规定：var和function声明的全局变量是全局对象的属性；let、const和class声明的全局变量不是全局对象的属性。举个例子：
 ```js
