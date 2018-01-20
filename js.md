@@ -151,6 +151,28 @@ function test2({x,y}){}
 ### 提取JSon数据  
 通过解构将一个大的json对象拆分为多个变量或对象。  
 ### 函数参数的默认值  
+### 遍历Map  
+```js
+<script>
+    let map=new Map();
+    map.set("id","12");
+    map.set("name","jiang");
+    //注意是数组，不要使用对象了
+    for(let [key,value] of map){
+        console.log(key);
+        console.log(value);
+    }
+    for(let [key] of map){
+        console.log(key);
+    }
+    for(let [,value] of map){
+        console.log(value);
+    }
+</script>
+```
+### 输入模块的引入  
+就是指定引入模块的部分方法等。  
+其实这些都是使用了，目前的对象解构和数组解构的。
 在js文件中，到处模块，如果要到处多个使用export ,使用export default默认是一个文件只导出一个。  
 ES6规定：var和function声明的全局变量是全局对象的属性；let、const和class声明的全局变量不是全局对象的属性。举个例子：
 ```js
