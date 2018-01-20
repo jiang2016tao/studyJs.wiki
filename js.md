@@ -82,6 +82,7 @@ let {x=3,y=4}={x:undefined,y:null};
 let {message:msg="hello world"}={};
     console.log(msg);
 ```
+对象现有方法的赋值类似对象属性赋值变量。  
 在js文件中，到处模块，如果要到处多个使用export ,使用export default默认是一个文件只导出一个。  
 ES6规定：var和function声明的全局变量是全局对象的属性；let、const和class声明的全局变量不是全局对象的属性。举个例子：
 ```js
