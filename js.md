@@ -95,6 +95,29 @@ let [a,b,c]="ABC";
 let {length}="ABCD";
     console.log(length);
 ```
+函数参数的解构：  
+```js
+function test([x,y]){
+        return x+y;
+    }
+    console.log(test([2,3]));
+```
+函数参数带默认值：  
+```js
+function test2({x=1,y=0}={}) {
+        return x+y;
+    }
+    console.log(test2());
+    console.log(test2({x:4}));
+    console.log(test2({y:4}))
+```
+下面是函数参数带默认值的错误实例：
+```js
+function test3({x,y}={x:2,y:3}){
+        return x+y;
+    }
+    console.log(test3());
+```
 在js文件中，到处模块，如果要到处多个使用export ,使用export default默认是一个文件只导出一个。  
 ES6规定：var和function声明的全局变量是全局对象的属性；let、const和class声明的全局变量不是全局对象的属性。举个例子：
 ```js
