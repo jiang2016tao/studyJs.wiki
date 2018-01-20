@@ -10,8 +10,24 @@ const {
   strict = false //是否严格模式
    } = options
 ```
-上面的js语法分析，说白了其实就是一个赋值的逻辑。在options对象中如果存在属性state的对象，那么state就是被覆盖，取后面的数据；反之如果没有那么就是前面大括号里的默认值了。其实这就是一次性定义了多个变量。  
+上面的js语法分析，说白了其实就是一个赋值的逻辑。在options对象中如果存在属性state的对象，那么state就是被覆盖，取后面的数据；反之如果没有那么就是前面大括号里的默认值了。其实这就是一次性定义了多个变量。这就是所谓的结构解析。  
 在js文件中，到处模块，如果要到处多个使用export ,使用export default默认是一个文件只导出一个。  
+ES6规定：var和function声明的全局变量是全局对象的属性；let、const和class声明的全局变量不是全局对象的属性。举个例子：
+```js
+<script>
+    var temp="test";
+    console.log(window.temp);
+    function testFun(){};
+    console.log(window.testFun);
+
+    let temp1="test";
+    console.log(window.temp1);
+    const temp2="temp2";
+    console.log(window.temp2);
+
+</script>
+```
+如上面代码后面两个都是undefined，可见在浏览器的全局变量window里没有那两个属性。在nodejs中全局变量是gload。  
 # 移动端触屏触发事件  
 https://www.cnblogs.com/susanws/p/5717811.html  
 ## 触发屏幕和点击事件依次的顺序：touchstart,touchmove,touchend,click  
