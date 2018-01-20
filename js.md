@@ -41,7 +41,25 @@ const {
     console.log(k);//12
     console.log(l);//test
 ```
-在数组解析中都是数组，可迭代的。
+在数组解析中都是数组，可迭代的。  
+只要某种数据结构具有Iterator接口，都可以采用数组形式的解构赋值。  
+```js
+let [m,n,o]=new Set([13,14,15]);
+    console.log(m);
+    console.log(n);
+    console.log(o);
+    //函数不明白
+    function* fibs() {
+        let a=0;
+        let b=1;
+        while (true){
+            yield a;//不明白
+            [a,b]=[b,a+b];
+        }
+    }
+    let [p,q,w]=fibs();
+    console.log(w);
+```
 在js文件中，到处模块，如果要到处多个使用export ,使用export default默认是一个文件只导出一个。  
 ES6规定：var和function声明的全局变量是全局对象的属性；let、const和class声明的全局变量不是全局对象的属性。举个例子：
 ```js
