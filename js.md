@@ -11,6 +11,27 @@ const {
    } = options
 ```
 上面的js语法分析，说白了其实就是一个赋值的逻辑。在options对象中如果存在属性state的对象，那么state就是被覆盖，取后面的数据；反之如果没有那么就是前面大括号里的默认值了。其实这就是一次性定义了多个变量。这就是所谓的结构解析。  
+结构解析：变量和赋值的值是一一对应的。  
+```js
+<script>
+    let [a,b]=[1,2];
+    console.log(a);//1
+    console.log(b);//2
+
+    let {c=1,d=2}={c:3,d:4};
+    console.log(c);//3
+    console.log(d);//4
+
+    //一一对应
+    let [,,g]=[5,6,7];
+    console.log(g);//7
+
+    //这里...i会将后面的所有值当数组一样赋值给i
+    let [h,...i]=[8,9,10,11];
+    console.log(h);//8
+    console.log(i);//9,10,11
+</script>
+```
 在js文件中，到处模块，如果要到处多个使用export ,使用export default默认是一个文件只导出一个。  
 ES6规定：var和function声明的全局变量是全局对象的属性；let、const和class声明的全局变量不是全局对象的属性。举个例子：
 ```js
