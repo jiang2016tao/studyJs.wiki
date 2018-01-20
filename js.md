@@ -147,6 +147,7 @@ function test([x,y]){}
 ```js
 function test2({x,y}){}
 ```
+当然，可以将数组和对象封装好了传给函数。
 在js文件中，到处模块，如果要到处多个使用export ,使用export default默认是一个文件只导出一个。  
 ES6规定：var和function声明的全局变量是全局对象的属性；let、const和class声明的全局变量不是全局对象的属性。举个例子：
 ```js
