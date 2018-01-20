@@ -60,6 +60,17 @@ let [m,n,o]=new Set([13,14,15]);
     let [p,q,w]=fibs();
     console.log(w);
 ```
+对象解构：对象解构是不需要一一对应的。
+```js
+let {name,age}={age:28,name:"jiang"};
+    console.log(name);
+    console.log(age);
+```
+当变量与对象的属性名不一致时：
+```js
+ let {name:person_name,age:person_age}={age:28,name:"jiang"};
+    console.log(person_name);
+```
 在js文件中，到处模块，如果要到处多个使用export ,使用export default默认是一个文件只导出一个。  
 ES6规定：var和function声明的全局变量是全局对象的属性；let、const和class声明的全局变量不是全局对象的属性。举个例子：
 ```js
