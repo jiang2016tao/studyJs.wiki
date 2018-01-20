@@ -118,6 +118,24 @@ function test3({x,y}={x:2,y:3}){
     }
     console.log(test3());
 ```
+## 解构的用途  
+### 交换变量的值  
+```js
+var a=100;
+    var b=100;
+    var temp=a;
+    a=b;
+    b=a;
+```
+上面的代码是ES5，目的是交换a和b的值。那么下面用ES6来写。
+```js
+let x=100;
+    let y=200;
+    [x,y]=[y,x];
+    console.log(x);
+    console.log(y);
+```
+看看，只用[x,y]=[y,x];就解决了，是不是更简洁。
 在js文件中，到处模块，如果要到处多个使用export ,使用export default默认是一个文件只导出一个。  
 ES6规定：var和function声明的全局变量是全局对象的属性；let、const和class声明的全局变量不是全局对象的属性。举个例子：
 ```js
