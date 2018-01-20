@@ -71,6 +71,17 @@ let {name,age}={age:28,name:"jiang"};
  let {name:person_name,age:person_age}={age:28,name:"jiang"};
     console.log(person_name);
 ```
+默认值，这与数组类似。只有对象属性为undefined的，才不会赋值默认值，其他的都会。
+```js
+let {x=3,y=4}={x:undefined,y:null};
+    console.log(x);//3
+    console.log(y);//null
+```
+当变量与对象的属性名不一致时,赋值：
+```js
+let {message:msg="hello world"}={};
+    console.log(msg);
+```
 在js文件中，到处模块，如果要到处多个使用export ,使用export default默认是一个文件只导出一个。  
 ES6规定：var和function声明的全局变量是全局对象的属性；let、const和class声明的全局变量不是全局对象的属性。举个例子：
 ```js
