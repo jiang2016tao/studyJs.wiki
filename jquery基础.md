@@ -75,3 +75,6 @@ jquery动画
 	
 	});
 
+# jquery.nouislider滑块使用  
+参考：https://refreshless.com/nouislider/examples/  
+
