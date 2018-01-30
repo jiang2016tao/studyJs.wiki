@@ -36,7 +36,7 @@ if(stratT.val()){
 ```js
 stratT.data("DateTimePicker").date(starttime);  
 ```
-在使用data("DateTimePicker")这样的时候，一定是要在被初始化后进行（例如本文的第一段代码）。  
+在使用data("DateTimePicker")这样的时候，一定是要在被初始化后进行（例如本文的第一段代码）,这样使用后就会触发sp.change事件，但是如果是用val函数赋值，就不会触发sp.change事件，但是插件的时间选中状态就不对了。  
 插件的不同，今天同样遇到bootstrap-datepicker的另外一个插件，这个插件没有时分秒，只能有年月天。  
 ## 另外的bootstrap-datepicker时间插件，git地址：https://github.com/uxsolutions/bootstrap-datepicker  
 此插件就只能是年月日，但是我想显示时分，最后还是通过事件的处理的。具体的事件和用法可以在git上面找到文档。  
