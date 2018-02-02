@@ -74,4 +74,23 @@ $('.datepicker').datepicker({
             }, 9);
         });
 ```  
-此插件同样可以清除日期：$(dateInput).data("datepicker").clearDates();
+此插件同样可以清除日期：$(dateInput).data("datepicker").clearDates();  
+设置两个时间选择范围如下：
+```js
+$('.datepicker').on("changeDate",function(e){
+            var $startTime=$("#start_time"),
+                $endTime=$("#end_time"),
+                startTime=$startTime.val(),
+                endTime=$endTime.val();
+            if(e){
+                $(e.target).blur();
+            }
+            if(startTime){
+                //$endTime.data("datepicker").setStartDate(startTime);//这样设置后，不能让我选startTime这天
+                $endTime.data("datepicker").setStartDate(new Date(new Date(startTime).getTime()));
+            }
+            if(endTime){
+                $startTime.data("datepicker").setEndDate(endTime);
+            }
+        });
+```
