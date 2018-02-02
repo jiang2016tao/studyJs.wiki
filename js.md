@@ -200,4 +200,6 @@ https://www.cnblogs.com/susanws/p/5717811.html
                             <i class="wbk-ground-img-Search_Dft" @click="searchGraph()"></i>
                         </form>
 ```
-将input的type设置为search，并且要放在form标签里面。
+将input的type设置为search，并且要放在form标签里面。  
+## 移动端页面 滚动结束 判断  
+参考https://www.cnblogs.com/zldream1106/p/mobile_scroll_end.html
