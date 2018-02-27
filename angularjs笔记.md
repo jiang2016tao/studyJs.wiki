@@ -1,3 +1,6 @@
+# module  
+参考：https://www.cnblogs.com/jcomet/p/4350304.html  
+在项目中一些指令是需要共用的，我们可以使用一个专门的模块来编写这些指令，然后在需要的模块里引用即可。  
 # 指令  
 指令基础知识详解参考：http://www.jb51.net/article/83051.htm   
 link:function link(scope, iElement, iAttrs, controller) { ... }
