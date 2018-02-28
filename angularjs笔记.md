@@ -2,6 +2,23 @@
 参考：https://www.cnblogs.com/jcomet/p/4350304.html  
 在angular1.5的版本之前，都是以directive作为组件化的形式，而directive本身是一个指令，而并非是一个组件，所以它并不能很好的承担组件这一个职责，所以google在angular1.5的版本中推出了component组件，用于承担应用之中组件化开发的重担。  
 在项目中一些指令是需要共用的，我们可以使用一个专门的模块来编写这些指令，然后在需要的模块里引用即可。  
+如：定义一个metricZoomDirective.js文件，代码如下：
+```js
+(function(_angular){
+    if(!_angular){
+        return;
+    }
+    _angular.module("metricZoomDirective",[]).directive("singleMetricZoom",function(){
+        return {
+            restrict:"EA",
+            //replace:true,
+            templateUrl:"../wxapp/template/singleMetricComponent.html",
+            controller:function($scope,$element,$attrs,$transclude,$scope, $rootScope,$timeout,$stateParams){}
+        }
+    });
+})(window.angular);
+```  
+在引用该模块，如var app = angular.module('myApp', ['ui.router', 'ngSanitize', 'ui.select', "highcharts-ng","metricZoomDirective"]);这样就可以使用该指令了。
 # 指令  
 指令基础知识详解参考：http://www.jb51.net/article/83051.htm   
 link:function link(scope, iElement, iAttrs, controller) { ... }
