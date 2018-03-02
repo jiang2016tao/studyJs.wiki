@@ -1,9 +1,16 @@
-js编码问题  
+# js编码问题  
 encodeURIComponent使用：http://www.w3school.com.cn/jsref/jsref_encodeURIComponent.asp  
 decodeURIComponent使用：http://www.w3school.com.cn/jsref/jsref_decodeURIComponent.asp  
 js面向对象之公有、私有、静态属性和方法详解:http://www.jb51.net/article/64278.htm  
 js中call()和apply()方法用法总结
-参考：http://blog.csdn.net/ganyingxie123456/article/details/70855586
+参考：http://blog.csdn.net/ganyingxie123456/article/details/70855586  
+# js复制  
+在项目中有时候我们需要在某个地方，对一些文本进行复制的操作。js提供document.execCommand("copy")在浏览器执行复制命令，但是在执行命令前必须要对文本进行选中，可以用select()方法。注意select()方法只对<input type="text"/>和<textarea></textarea>这两个标签有效。  
+```js
+$(e.target).closest("div").find("input")[0].select();
+            document.execCommand("copy");
+```
+通常复制的内容是我们不想展示的，这个时候input和textarea不能设置隐藏，或者改变高度和宽度为0，这些都会影响功能。只能将其设为透明的，不想占用位置，可以设置position:ablute。（这是在项目中遇到的解决方法）
 # ES6
 ```js
 const {
