@@ -18,7 +18,21 @@
     });
 })(window.angular);
 ```  
-在引用该模块，如var app = angular.module('myApp', ['ui.router', 'ngSanitize', 'ui.select', "highcharts-ng","metricZoomDirective"]);这样就可以使用该指令了。
+在引用该模块，如var app = angular.module('myApp', ['ui.router', 'ngSanitize', 'ui.select', "highcharts-ng","metricZoomDirective"]);这样就可以使用该指令了。  
+# $http  
+在项目中遇到中文变乱码的问题。  
+问题出现的代码如下(其实最开始我也是想用$http.post这样来做的，但是发现这样不知道怎么传递请求参数，所以就使用了下面的方法。)：  
+```js
+$http({
+            url:getUrl("addAvailableRateReport"),
+            method:"POST",
+            params:$scope.addReport
+        }).success(function(rs){
+            $scope.isCreate=false;
+            getRateList();
+        });
+```
+出现这样的问题，但是在PC上没有这样问题。认为是$http这个的请求问题，于是用jquery的ajax做了一次请求发现是不会出现乱码的。
 # 指令  
 指令基础知识详解参考：http://www.jb51.net/article/83051.htm   
 link:function link(scope, iElement, iAttrs, controller) { ... }
