@@ -32,7 +32,30 @@ $http({
             getRateList();
         });
 ```
-出现这样的问题，但是在PC上没有这样问题。认为是$http这个的请求问题，于是用jquery的ajax做了一次请求发现是不会出现乱码的。
+出现这样的问题，但是在PC上没有这样问题。认为是$http这个的请求问题，于是用jquery的ajax做了一次请求发现是不会出现乱码的。但是肯定用angular是可以的。  
+改用下面代码就不会出现乱码了：
+```js
+$http.post(getUrl("addAvailableRateReport"),$scope.addReport).success(function(rs){
+            $scope.isCreate=false;
+            getRateList();
+        });
+```
+注意使用$http.post需要设置头部Content-Type，不然会报错Request header field Content-Type is not allowed by Access-Control-Allow-Headers in preflight response.还需要对参数的传入做分解，否则会没有参数的，会作为一段字符串。![](https://github.com/jiang2016tao/studyJs/blob/master/postParam.png)。所以需要如下设置：
+```js
+app.config(['$stateProvider', '$urlRouterProvider','$httpProvider', function ($stateProvider, $urlRouterProvider,$httpProvider){
+    //$http.post请求是对参数的分解，要不然参数会带不过去
+    $httpProvider.defaults.transformRequest = function (obj) {
+        var str = [];
+        for (var p in obj) {
+            str.push(encodeURIComponent(p) + "=" + encodeURIComponent(obj[p]));
+        }
+        return str.join("&");
+    };
+    $httpProvider.defaults.headers.post['Content-Type'] = 'application/x-www-form-urlencoded; charset=utf-8';
+
+}]);
+```
+这样就不会有问题了。可以参考：https://www.cnblogs.com/wolf-sun/p/6878868.html
 # 指令  
 指令基础知识详解参考：http://www.jb51.net/article/83051.htm   
 link:function link(scope, iElement, iAttrs, controller) { ... }
