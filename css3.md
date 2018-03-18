@@ -88,6 +88,37 @@ inline也是 CSS 1 提出的属性，它主要用来设置行内元素属性，�
 #### display: list-item  
 此属性默认会把元素作为列表显示，要完全模仿列表的话还需要加上 list-style-position，list-style-type  
 练习<https://segmentfault.com/a/1190000009636727>里的list-item的例子。  
+#### display: flex  
+css3的新特性弹性布局，曾经为了给几个块级元素并列在一行上，我就是用浮动来设置。如：
+```html
+<div class="tab">
+      <div class="" style="width: 33%;float: left;text-align: center">商品</div>
+      <div class="" style="width: 33%;float: left;text-align: center">评价</div>
+      <div class="" style="width: 33%;float: left;text-align: center">商家</div>
+    </div>
+```
+其实这样有弊端，就是永远不会是100%，如果做的细致，就需要不断的调，看效果。现在我们可以用新的布局。如：
+```html
+<div class="tab">
+      <div class="tab-item">商品</div>
+      <div class="tab-item">评价</div>
+      <div class="tab-item">商家</div>
+    </div>
+.tab{
+    display: flex;
+    height: 40px;
+    line-height: 40px;
+  }
+  .tab-item{
+    flex: 1;
+    text-align: center;
+  }
+```
+* flex　　是flex-grow, flex-shrink 和 flex-basis的简写，默认值为0 1 auto。后两个属性可选。
+* flex-grow　　项目的放大比例，默认为0，即如果存在剩余空间，也不放大。
+* flex-shrink　　项目的缩小比例，默认为1，即如果空间不足，该项目将缩小。
+* flex-basis　　在分配多余空间之前，项目占据的主轴空间（main size）。浏览器根据这个属性，计算主轴是否有多余空间。它的默认值为auto，即项目的本来大小。  
+其他的参考：https://www.cnblogs.com/xuyuntao/articles/6391728.html
 ## css清除浮动  
 父元素DIV里包含几个float的元素的子DIV，父元素的DIV的高度，不是几个子元素div高度的和。  
 ```html
