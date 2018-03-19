@@ -77,4 +77,57 @@ jquery动画
 
 # jquery.nouislider滑块使用  
 参考：https://refreshless.com/nouislider/examples/  
-
+# $.ajax()传参的问题  
+我需要传一个传参，现在参数是个对象。首先我就会想到这样传参：
+```js
+$.ajax({
+        type:"GET",
+        url:"/send_msg.do",
+        data:{
+            content:'电话号码',
+            recivers:'v_wbgjiang',
+            way:'1,2',
+            title:'关键字告警',
+            emailTemplateId:1,
+             alertBean:{
+                    domainId:43152,
+                alertObj:'jiangOBJ',
+                alertLevel:1,
+                alertInfo:'匹配结果=[warn]'
+//             },
+            //origin:'1',
+            //useUmgPolicy:"0"
+        },
+        dataType:"json",
+        success:function(data){
+            console.log(data);
+        }
+    });
+```
+结果请求后台报错了：Request processing failed; nested exception is org.springframework.beans.InvalidPropertyException: Invalid property 'alertBean[domainId]' of bean class [com.webank.ims.common.umg.bean.ComSendMsgBean]  
+改为这样就可以了：
+```js
+$.ajax({
+        type:"GET",
+        url:"http://10.255.4.120:10811/ims_umg_api/send_msg.do",
+        data:{
+            content:'电话号码',
+            recivers:'v_wbgjiang',
+            way:'1,2',
+            title:'关键字告警',
+            emailTemplateId:1,
+//             alertBean:{
+                    "alertBean.domainId":43152,
+                "alertBean.alertObj":'jiangOBJ',
+                "alertBean.alertLevel":1,
+                "alertBean.alertInfo":'匹配结果'
+//             },
+            //origin:'1',
+            //useUmgPolicy:"0"
+        },
+        dataType:"json",
+        success:function(data){
+            console.log(data);
+        }
+    });
+```
