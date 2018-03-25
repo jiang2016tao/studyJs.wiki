@@ -134,4 +134,33 @@ css3的新特性弹性布局，曾经为了给几个块级元素并列在一行�
     <div style="width: 500px;height: 500px;float: right"></div>
 </div>
 ```  
-overflow:hidden属性相当于是让父级紧贴内容，这样即可紧贴其对象内内容（包括使用float的div盒子），从而实现了清除浮动。
+overflow:hidden属性相当于是让父级紧贴内容，这样即可紧贴其对象内内容（包括使用float的div盒子），从而实现了清除浮动。  
+## 一个父div下包含两个行级的子div，发现这两个div怎么都对不齐。代码如下：
+```html
+<style type="text/css">
+    .left-div{
+        border: 1px solid red;
+        width: 50px;
+        height: 100px;
+        display: inline-block;
+    }
+    .right-div{
+        border: 1px solid;
+        height: 100px;
+        display: inline-block;
+    }
+</style>
+<body>
+
+<div>
+    <div class="left-div"></div>
+    <div class="right-div">
+        <div>
+            <span>test</span>
+        </div>
+    </div>
+</div>
+```
+显示结果：  
+<img src="https://github.com/jiang2016tao/studyJs/blob/master/wikiImg/div_layout.PNG"/>  
+这时应该给right-div加vertical-align: top;就可以，当初我一直想着给父div加。
