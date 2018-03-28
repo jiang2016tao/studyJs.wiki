@@ -73,4 +73,4 @@ var _val=$("#granularity_select").val();
                 $radios.eq(2).attr("checked","checked");
             }
 ```
-发现这样并不能达我的要求，就是$radios.eq(2).attr("checked","checked");并不能选中我要的选项。
+发现这样并不能达我的要求，就是$radios.eq(2).attr("checked","checked");并不能选中我要的选项。后来采用$radios[0].checked=true或$radios[0].checked=false解决的需求。就是不知道为什么会不行。
