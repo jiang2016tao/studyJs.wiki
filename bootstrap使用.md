@@ -26,7 +26,7 @@
 
 ```  
 ## boostrap单选按钮问题  
-[image](https://github.com/jiang2016tao/studyJs/blob/master/wikiImg/bootstrap_select.png)
+[images](https://github.com/jiang2016tao/studyJs/blob/master/wikiImg/bootstrap_select.png)
 1分钟的时候，我只能选中count；其它维度时，默认选中sum。  
 ```html
 <div class="col-sm-3">
