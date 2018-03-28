@@ -25,3 +25,51 @@
                 </li>
 
 ```  
+## boostrap单选按钮问题  
+[image](https://github.com/jiang2016tao/studyJs/blob/master/wikiImg/bootstrap_select.png)
+1分钟的时候，我只能选中count；其它维度时，默认选中sum。  
+```html
+<div class="col-sm-3">
+                                <p class="c-dark-blue f-500 m-b-20">聚合方式</p>
+                                <div class="m-t-30">
+                                    <label class="radio radio-inline m-r-20">
+                                        <input type="radio" name="valueType" value="0"/>
+                                        <i class="input-helper"></i> count
+                                    </label>
+                                    <label class="radio radio-inline m-r-20">
+                                        <input type="radio" name="valueType" value="1" disabled>
+                                        <i class="input-helper"></i> avg
+                                    </label>
+                                    <label class="radio radio-inline m-r-20">
+                                        <input type="radio" name="valueType" value="2" disabled>
+                                        <i class="input-helper"></i> sum
+                                    </label>
+                                    <label class="radio radio-inline m-r-20">
+                                        <input type="radio" name="valueType" value="3" disabled>
+                                        <i class="input-helper"></i> max
+                                    </label>
+                                </div>
+                            </div>
+```
+在进入页面时，我采用下面代码默认选中count，这样是可以的。
+```js
+$('[name="valueType"]').eq(0).attr("checked","checked");
+```
+当下拉框切换时，我给它一个事件函数处理逻辑
+```js
+var _val=$("#granularity_select").val();
+            var $radios=$('[name="valueType"]');
+            if(_val==0){
+                $radios.attr("disabled","disabled");
+                $radios.eq(0).removeAttr("disabled");
+                $radios.removeAttr("checked");
+                $radios.eq(0).attr("checked","checked");
+            }
+            else{
+                $radios.removeAttr("disabled");
+                $radios.eq(0).attr("disabled","disabled");
+                $radios.removeAttr("checked");
+                $radios.eq(2).attr("checked","checked");
+            }
+```
+发现这样并不能达我的要求，就是$radios.eq(2).attr("checked","checked");并不能选中我要的选项。
