@@ -44,6 +44,36 @@ if (options.useCurrent && !options.keepInvalid && date.isAfter(maxDate)) {
             }
 ```
 发现就是上面的代码，由于if条件成立，进入了设置函数。  
+日历UI上的事件都定义在actions里  
+
+选中天的事件函数
+```js
+selectDay: function (e) {
+                    console.log(element);
+                    var day = viewDate.clone();
+
+                    if ($(e.target).is('.old')) {
+                        day.subtract(1, 'M');
+                    }
+                    if ($(e.target).is('.new')) {
+                        day.add(1, 'M');
+                    }
+                    if(element.attr("data-time")=="start"){
+                        setValue(day.date(parseInt($(e.target).text(), 10)).hours(0).minutes(0));
+                    }
+                    else if(element.attr("data-time")=="end"){
+                        setValue(day.date(parseInt($(e.target).text(), 10)).hours(23).minutes(59));
+                    }
+                    else{
+                        setValue(day.date(parseInt($(e.target).text(), 10)));
+                    }
+
+                    if (!hasTime() && !options.keepOpen && !options.inline) {
+                        hide();
+                    }
+                },
+
+```
 插件的不同，今天同样遇到bootstrap-datepicker的另外一个插件，这个插件没有时分秒，只能有年月天。  
 ## 另外的bootstrap-datepicker时间插件，git地址：https://github.com/uxsolutions/bootstrap-datepicker  
 此插件就只能是年月日，但是我想显示时分，最后还是通过事件的处理的。具体的事件和用法可以在git上面找到文档。  
