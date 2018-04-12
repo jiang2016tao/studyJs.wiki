@@ -45,7 +45,7 @@ if (options.useCurrent && !options.keepInvalid && date.isAfter(maxDate)) {
 ```
 发现就是上面的代码，由于if条件成立，进入了设置函数。  
 日历UI上的事件都定义在actions里  
-
+![](https://github.com/jiang2016tao/studyJs/blob/master/wikiImg/action.png)
 选中天的事件函数
 ```js
 selectDay: function (e) {
