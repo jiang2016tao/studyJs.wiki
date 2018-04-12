@@ -7,9 +7,11 @@ day.add(1, 'M');在当前日期上加一个月，第二个参数可以是其他�
 全称 | 简称 
 ---- | ----
 years | y  
-
-dog | bird | cat
-----|------|----
-foo | foo  | foo
-bar | bar  | bar
-baz | baz  | baz
+quarters | Q
+months | M
+weeks | w
+days | d
+hours | h
+minutes | m
+seconds	| s
+milliseconds | ms
