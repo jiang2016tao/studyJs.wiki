@@ -15,4 +15,5 @@ hours | h
 minutes | m
 seconds	| s
 milliseconds | ms  
+
 day.subtract(1, 'M');在当前日期上减去一个月。用法类似加法一样。  
