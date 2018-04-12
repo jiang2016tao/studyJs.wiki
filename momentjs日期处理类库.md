@@ -5,4 +5,10 @@ hours（）和minutes（）同样是的
 day.add(1, 'M');在当前日期上加一个月，第二个参数可以是其他字符串如“day”（天）  
  全称 | 简称 
  ---- | ---- 
- years | y
+ years | y   
+
+dog | bird | cat
+----|------|----
+foo | foo  | foo
+bar | bar  | bar
+baz | baz  | baz
