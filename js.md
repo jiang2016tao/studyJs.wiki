@@ -211,4 +211,36 @@ https://www.cnblogs.com/susanws/p/5717811.html
 ```
 将input的type设置为search，并且要放在form标签里面。  
 ## 移动端页面 滚动结束 判断  
-参考https://www.cnblogs.com/zldream1106/p/mobile_scroll_end.html
+参考https://www.cnblogs.com/zldream1106/p/mobile_scroll_end.html  
+# 数据的双向绑定  
+用了一些双向数据的绑定，但是没有仔细研究那些框架是如何做到进行双向绑定的。今天来学习一下如何用js简单的做双向绑定，希望对以后的学习有帮助。[JavaScript实现一个双向数据绑定](https://www.toutiao.com/a6548898431761383943/?tt_from=mobile_qq&utm_campaign=client_share&timestamp=1524787365&app=news_article&utm_source=mobile_qq&iid=30276726947&utm_medium=toutiao_android)  
+通过Object.defineProperty来定义新属性或修改原有的属性。其语法如下：  
+```js
+Object.defineProperty(obj, prop, descriptor)
+```
+语法中，obj是需要操作的目标对象，prop是需要定义或修改的属性名字，descriptor所拥有的特性。然而，关于descriptor目前有两种形式：数据描述和存取器描述。关于存取器描述，它允许我们定义get，set等其它属性。  
+具体如何应用，我给大家举一个例子：  
+```html
+<body>
+    <div id="app">
+        <input type="text" id="text"/>
+        <p id="show_text"></p>
+    </div>
+</body>
+<script>
+    let obj={};
+    let inputDom=document.getElementById("text");
+    let showDom=document.getElementById("show_text");
+    Object.defineProperty(obj,"txt",{
+        get:function () {
+            return obj;
+        },
+        set:function (value) {
+            showDom.innerText=value;
+        }
+    });
+    inputDom.addEventListener("keyup",function(e){
+        obj.txt=e.target.value;
+    })
+</script>
+```
