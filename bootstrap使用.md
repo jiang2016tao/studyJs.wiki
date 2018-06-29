@@ -73,4 +73,15 @@ var _val=$("#granularity_select").val();
                 $radios.eq(2).attr("checked","checked");
             }
 ```
-发现这样并不能达我的要求，就是$radios.eq(2).attr("checked","checked");并不能选中我要的选项。后来采用$radios[0].checked=true或$radios[0].checked=false解决的需求。就是不知道为什么会不行。
+发现这样并不能达我的要求，就是$radios.eq(2).attr("checked","checked");并不能选中我要的选项。后来采用$radios[0].checked=true或$radios[0].checked=false解决的需求。就是不知道为什么会不行。  
+## bootstrap的tooltip提示的使用  
+[参考BootStrap tooltip提示框使用小结](https://www.jb51.net/article/95725.htm)
+在前端交互中，有这样的场景需求：有一个删除的图标，有tips提示“删除”，并且设置data-container="body"，点击删除就会将该节点删除，这样就会出现tips的节点一直在页面上显示，不会消失。这样的现象之前也有遇到过。  
+解决方法是在删除事件的代码里先调用tooltip("hide")来隐藏。  
+```js
+deletehtml:function(e,at,o){
+            $(e.target).closest("i").tooltip("hide");
+            var $row=$(e.target).closest(".mail-config-div");
+            $row.remove();
+        },
+```
