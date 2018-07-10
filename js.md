@@ -57,12 +57,12 @@ let [m,n,o]=new Set([13,14,15]);
     console.log(m);
     console.log(n);
     console.log(o);
-    //函数不明白
+    //generator（生成器）是ES6标准引入的新的数据类型.可以返回多次，[高阶函数generator](https://www.liaoxuefeng.com/wiki/001434446689867b27157e896e74d51a89c25cc8b43bdb3000/00143450083887673122b45a4414333ac366c3c935125e7000)
     function* fibs() {
         let a=0;
         let b=1;
         while (true){
-            yield a;//不明白
+            yield a;//这句是返回的值
             [a,b]=[b,a+b];
         }
     }
