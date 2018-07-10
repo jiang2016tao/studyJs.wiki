@@ -163,4 +163,7 @@ overflow:hidden属性相当于是让父级紧贴内容，这样即可紧贴其�
 ```
 显示结果：  
 <img src="https://github.com/jiang2016tao/studyJs/blob/master/wikiImg/div_layout.PNG"/>  
-这时应该给right-div加vertical-align: top;就可以，当初我一直想着给父div加。
+这时应该给right-div加vertical-align: top;就可以，当初我一直想着给父div加。  
+## chrome使用技巧  
+* Chrome 中文界面下默认会将小于 12px 的文本强制按照 12px 显示,
+可通过加入 CSS 属性 -webkit-text-size-adjust: none; 解决.  
