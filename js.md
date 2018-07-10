@@ -245,3 +245,11 @@ Object.defineProperty(obj, prop, descriptor)
     })
 </script>
 ```
+# 数组去重  
+在项目中，往往需要对数组进行去重处理。[js的一些技巧](https://juejin.im/post/5b42bb9ce51d45199060e199)  
+```js
+const removeDuplicateItems = arr => [...new Set(arr)];
+removeDuplicateItems([42, 'foo', 42, 'foo', true, true]);
+//=> [42, "foo", true]
+
+```
