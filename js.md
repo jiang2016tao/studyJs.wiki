@@ -52,6 +52,7 @@ const {
 ```
 在数组解析中都是数组，可迭代的。  
 只要某种数据结构具有Iterator接口，都可以采用数组形式的解构赋值。  
+下面例子参考：[高阶函数generator](https://www.liaoxuefeng.com/wiki/001434446689867b27157e896e74d51a89c25cc8b43bdb3000/00143450083887673122b45a4414333ac366c3c935125e7000)  
 ```js
 let [m,n,o]=new Set([13,14,15]);
     console.log(m);
