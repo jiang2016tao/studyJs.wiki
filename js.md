@@ -5,7 +5,11 @@ js面向对象之公有、私有、静态属性和方法详解:http://www.jb51.n
 js中call()和apply()方法用法总结
 参考：http://blog.csdn.net/ganyingxie123456/article/details/70855586  
 # js复制  
-在项目中有时候我们需要在某个地方，对一些文本进行复制的操作。js提供document.execCommand("copy")在浏览器执行复制命令，但是在执行命令前必须要对文本进行选中，可以用select()方法。注意select()方法只对<input type="text"/>和<textarea></textarea>这两个标签有效。  
+在项目中有时候我们需要在某个地方，对一些文本进行复制的操作。js提供document.execCommand("copy")在浏览器执行复制命令，但是在执行命令前必须要对文本进行选中，可以用select()方法。注意select()方法只对
+```html
+<input type="text"/>
+```
+和<textarea></textarea>这两个标签有效。  
 ```js
 $(e.target).closest("div").find("input")[0].select();
             document.execCommand("copy");
@@ -257,4 +261,33 @@ removeDuplicateItems([42, 'foo', 42, 'foo', true, true]);
 ["1", "2", "3"].map(parseInt) 答案是多少？
  [1, NaN, NaN] 因为 parseInt 需要两个参数 (val, radix)，其中 radix 表示解析时用的基数。map 传了 3 个 (element, index, array)，对应的 radix 不合法导致解析失败。  
 具体原因参考：[为什么 ["1", "2", "3"].map(parseInt) 返回 [1,NaN,NaN]？](https://blog.csdn.net/justjavac/article/details/19473199)  
-主要是理解map是如何给里面函数传参数的。
+主要是理解map是如何给里面函数传参数的。  
+# 连续点击触发mouseLeave事件
+```html
+<li id="ael_top_li" style="cursor: pointer;" mouseover="showAelTop" mouseleave="hideAelTop">
+                            <a>
+                                <i class="ale-top-i">
+                                </i>
+                            </a>
+                            <div style="height: 12px"></div>
+<div class="hidden"></div>
+</li>
+```
+当鼠标移入标签里的时候，隐藏的html浮动窗体就会显示出来，里面有一些点击事件的交互，用户在连续点击时，就会发现触发了mouseleave这个事件。至于为啥会触发，目前不知道。
+```js
+hideAelTop:function(e,at,o){
+            console.log(e.target);
+            console.log(e.relatedTarget);
+            console.log(e.toElement);
+            var o=e.relatedTarget || e.toElement;//解决多次点击触发mouseLeave事件
+            if(!o){
+                return ;
+            }
+            isMoveover=false;
+            $(".top-div").addClass("hidden");
+        },
+```
+上面是mouseleave事件的js函数，通过打印观察，连续点击时，触发的相关dom节点和鼠标移动到的当前节点都是null。按理说鼠标从当前dom节点移出，那肯定应该会有相关dom节点和鼠标当前移到的dom节点。目前使用这种方法来解决我遇到的问题。  
+关于relatedTarget, fromElement, toElement可以参考下面的：  
+[relatedTarget, fromElement, toElement](https://www.cnblogs.com/youxin/p/3372112.html)  
+[HTML DOM Event 对象之（toElement、fromElement、event.srcElement、event.target）](https://blog.csdn.net/vivianluolita/article/details/78814412)
