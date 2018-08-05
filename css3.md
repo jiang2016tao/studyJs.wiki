@@ -167,3 +167,25 @@ overflow:hidden属性相当于是让父级紧贴内容，这样即可紧贴其�
 ## chrome使用技巧  
 * Chrome 中文界面下默认会将小于 12px 的文本强制按照 12px 显示,
 可通过加入 CSS 属性 -webkit-text-size-adjust: none; 解决.  
+## css一些样式属性的使用  
+- justify-content 用于设置或检索弹性盒子元素在主轴（横轴）方向上的对齐方式  
+具体使用可以参考[justify-content](http://www.runoob.com/cssref/css3-pr-justify-content.html)  
+- animation  
+参考[css动画-animation各个属性详解](https://blog.csdn.net/aSuncat/article/details/52588078)  
+```css
+/*
+        animation: name duration timing-function delay iteration-count direction fill-mode play-state;
+        参数顺序解释
+        animation：指定要绑定到选择器的关键帧的名称 动画指定需要多少秒或毫秒完成 设置动画将如何完成一个周期 设置动画在启动前的延迟间隔 定义动画的播放次数 指定是否应该轮流反向播放动画 规定当动画不播放时（当动画完成时，或当动画有一个延迟未开始播放时），要应用到元素的样式 指定动画是否正在运行或已暂停
+        对动画说明：
+        关键帧的名称bottom-top 动画2s  infinite循环播放  动画低速进和出 启动前延迟间隔0s
+        
+        */
+        .Loader .Bar:nth-child(0) { left: -15px; -webkit-animation: bottom-top 2s infinite ease-in-out 0s; animation: bottom-top 2s infinite ease-in-out 0s; }
+
+@-webkit-keyframes bottom-top {
+            0% { height: 0; opacity: 0; }
+            50% { height: 30px; opacity: 1; }
+            100% { height: 0; opacity: 0; }
+        }
+```
