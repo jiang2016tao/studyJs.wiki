@@ -189,3 +189,9 @@ overflow:hidden属性相当于是让父级紧贴内容，这样即可紧贴其�
             100% { height: 0; opacity: 0; }
         }
 ```
+- z-index属性无效  
+参考[z-index不起作用的大坑](https://blog.csdn.net/apple_01150525/article/details/76546367)  
+z-index不起作用的三种情况：  
+1、父标签 position属性为relative；  
+2、问题标签无position属性（不包括static）；  
+3、问题标签含有浮动(float)属性。（我的问题就是标签下的子标签有些是float的）
