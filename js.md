@@ -257,6 +257,9 @@ removeDuplicateItems([42, 'foo', 42, 'foo', true, true]);
 //=> [42, "foo", true]
 
 ```
+# 数组排序  
+js中用方法sort()为数组排序。sort()方法有一个可选参数，是用来确定元素顺序的函数。如果这个参数被省略，那么数组中的元素将按照ASCII字符顺序进行排序。  
+[js中的数组对象排序](https://www.cnblogs.com/xljzlw/p/3694861.html)  
 # 认识高阶函数map  
 ["1", "2", "3"].map(parseInt) 答案是多少？
  [1, NaN, NaN] 因为 parseInt 需要两个参数 (val, radix)，其中 radix 表示解析时用的基数。map 传了 3 个 (element, index, array)，对应的 radix 不合法导致解析失败。  
