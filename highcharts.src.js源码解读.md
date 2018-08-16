@@ -7,4 +7,27 @@
     return Highcharts;
 });
 ```
-声明静态模式，及时执行函数体。
+声明静态模式，及时执行函数体。  
+# highchart问题  
+## 报错Highcharts error #12: www.highcharts.com/errors/12  
+之前使用highchart是没什么问题的。最近优化需求，需要根据业务逻辑在图上部分线段的颜色不同来展示。使用了如下的代码格式：
+```js
+"zones": [
+                {
+                    "value": 1534324879000,
+                    "color": "#3598DB"
+                },
+                {
+                    "value": 1534328479000,
+                    "color": "red"
+                },
+                {
+                    "color": "#3598DB"
+                }
+            ],
+            "zoneAxis": "x"
+```
+这样在series里设置就可以了，但是发现图表上点的数量太多了，图表就不会显示。并报错Highcharts error #12: www.highcharts.com/errors/12。  
+[plotOptions.series.turboThreshold](https://api.hcharts.cn/highcharts#plotOptions.series.turboThreshold)  
+plotOptions.series.turboThreshold默认是1000，当数据列包含的数据超过这个值时，Highcharts 只接受一维数组（包含 y 值）或二维数组（包含 [x,y] 数据的数组）形式的数据，这样做是为了保证最好的性能。当数据量超过这个值并且是对象的形式配置数据，那么 Highcharts 会报 12 号 错误。  
+对于我的问题，我直接设置这个值，问题解决。
