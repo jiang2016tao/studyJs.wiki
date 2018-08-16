@@ -294,3 +294,14 @@ hideAelTop:function(e,at,o){
 关于relatedTarget, fromElement, toElement可以参考下面的：  
 [relatedTarget, fromElement, toElement](https://www.cnblogs.com/youxin/p/3372112.html)  
 [HTML DOM Event 对象之（toElement、fromElement、event.srcElement、event.target）](https://blog.csdn.net/vivianluolita/article/details/78814412)
+# js对对象的判断方法  
+- 如何用js判断一个对象是不是Array
+1.Array.isArray(obj) 调用数组的isArray方法  
+2.obj instanceof Array  判断对象是否是Array的实例  
+3.Object.prototype.toString.call(obj) ===‘[object Array]’    
+> Object.prototype.toString方法会取得对象的一个内部属性［［Class］］，然后依据这个属性，返回一个类似于［object Array］的字符串作为结果，call用来改变toString的this指向为待检测的对象  
+
+4.判断对象是否有push等数组的一些方法。（这个方法有兼容问题，但也是一个简单易用的方法）  
+5.obj.constructor===Array   //true  
+- 判断一个对象是否是函数  
+console.log(Object.prototype.toString.call(obj)==='[object Function]')    //true或false   
