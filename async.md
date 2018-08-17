@@ -15,7 +15,7 @@ function (callback) {
     callback(0)
 }]);  
 ```  
-另一种是这样的：  
+另一种是这样的(这是一个错误的例子吧，第二个callback实际上是第一个的$scope.selectedGraph，根本就不会是函数)：  
 ```js
 async.waterfall([
 function (callback) {
