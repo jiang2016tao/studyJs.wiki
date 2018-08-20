@@ -71,3 +71,4 @@ function myLastFunction(arg1, callback) {
 ----
 在waterfall中，上一次的执行结果会传递给下一次函数去执行的。如果上一个函数使用了callback(null, $scope.selectedGraph);那么下一个函数使用的参数，第一个是callback,并且上面的$scope.selectedGraph存在，那么将会被赋值给callback，这样就会出现callback不是函数的错误。如果第一个函数使用的是callback（0）那么下一个函数也就可以使用callback（0）。这就是会出现上面的两种情况了。
 ----
+[Nodejs异步流程控制Async](http://blog.fens.me/nodejs-async/)
