@@ -131,3 +131,10 @@ $.ajax({
         }
     });
 ```
+# jquery常用方法  
+## unique  
+$.unique(arr)是去掉数组中的重复值的  
+## isEmptyObj  
+$.isEmptyObj(obj)可以判断一个对象是不是null和{}  
+## extend  
+$.extend可以用来复制对象，并重新new个堆  
