@@ -236,4 +236,33 @@ odd
 可以通过$($event.target).closest('div')这样来获取节点  
 # angularjs异常信息  
 ## angular.min-1.4.5.js:107 Error: [$rootScope:inprog] http://errors.angularjs.org/1.4.5/$rootScope/inprog?p0=%24digest  
-使用$scope.$apply()提交变量更改，AngularJS报如上错误信息时，代表angular说它已经在处理脏数据了，你别老催他。实际上是起冲突了，使用$scope.$applyAsync()或去掉$scope.$apply()就OK了。
+使用$scope.$apply()提交变量更改，AngularJS报如上错误信息时，代表angular说它已经在处理脏数据了，你别老催他。实际上是起冲突了，使用$scope.$applyAsync()或去掉$scope.$apply()就OK了。   
+# angularjs在html里给函数传参的理解  
+```html
+<div class="imgCommon metric-view-graph-panel" ng-repeat="(key,value) in metricIdMapName">
+                <div class="graph-header1" style="padding: 0;z-index: 99999 !important;">
+                   <div class="pull-left m-l-5 m-t-15 m-r-10" ng-click="imgShow($event)">
+                        <span class="glyphicon glyphicon-minus glyphicon-add" act="notouch"></span>
+                    </div>
+                    <div class="graph-name-div m-t-5" ng-click="imgShow($event)">
+                        <div style="display: inline-block;max-width: 100%">
+                            <h4 class="ng-binding">[{{key}}]{{value}}</h4>
+                        </div>
+                    </div>
+<div class="pull-right m-r-20" style="font-size: 15px;margin-top: 10px;">
+                        <i class="tool-title glyphicon glyphicon-menu-down rotate180 m-r-10" ng-click="changeTitle($event)"></i>
+                        <i class="glyphicon glyphicon-refresh" style="margin-right:20px;" ng-click="refresh(key)"></i>
+                        <span class="glyphicon glyphicon-fullscreen" act="notouch" ng-click="funllScreen(key)"></span>
+                    </div>
+                    <div class="chart_div chart_img">
+                        <div class="graph_div graph_img" id="graph_{{key}}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+```
+从上面的代码可以看到，我们给函数传递当前的事件对象是这样做的ng-click="imgShow($event)"；当然也可以传递自己想要的传递参数，如传递id，
+ng-click="refresh(key)"；同样我们也可以给属性加上$scope里的值，如<div class="graph_div graph_img" id="graph_{{key}}">  
+[!image](https://github.com/jiang2016tao/studyJs/blob/master/wikiImg/angluar_debug.png)  
+从上图中可以看出属性id已经成功的将值写入了，但是ng-click="refresh(key)"依然没有变化，当初的我以为应该是ng-click="refresh(107450600)"，就是key会转化成相应的数字，还以为不是这样传值的，结果debug后在js函数里获取的是正确的，最终确认是这样的
+只是前台的html让人误解了。  
