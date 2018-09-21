@@ -263,6 +263,6 @@ odd
 ```
 从上面的代码可以看到，我们给函数传递当前的事件对象是这样做的ng-click="imgShow($event)"；当然也可以传递自己想要的传递参数，如传递id，
 ng-click="refresh(key)"；同样我们也可以给属性加上$scope里的值，如<div class="graph_div graph_img" id="graph_{{key}}">  
-[!image](https://github.com/jiang2016tao/studyJs/blob/master/wikiImg/angluar_debug.png)  
+![image](https://github.com/jiang2016tao/studyJs/blob/master/wikiImg/angluar_debug.png)  
 从上图中可以看出属性id已经成功的将值写入了，但是ng-click="refresh(key)"依然没有变化，当初的我以为应该是ng-click="refresh(107450600)"，就是key会转化成相应的数字，还以为不是这样传值的，结果debug后在js函数里获取的是正确的，最终确认是这样的
 只是前台的html让人误解了。  
