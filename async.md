@@ -71,4 +71,7 @@ function myLastFunction(arg1, callback) {
 ----
 在waterfall中，上一次的执行结果会传递给下一次函数去执行的。如果上一个函数使用了callback(null, $scope.selectedGraph);那么下一个函数使用的参数，第一个是callback,并且上面的$scope.selectedGraph存在，那么将会被赋值给callback，这样就会出现callback不是函数的错误。如果第一个函数使用的是callback（0）那么下一个函数也就可以使用callback（0）。这就是会出现上面的两种情况了。
 ----
-[Nodejs异步流程控制Async](http://blog.fens.me/nodejs-async/)
+[Nodejs异步流程控制Async](http://blog.fens.me/nodejs-async/)  
+
+# 复杂的逻辑处理  
+在一些复杂的逻辑处理中，有些地方需要并行处理，有些地方需要串行处理。这样在实际项目中经常遇到，一般使用waterfall和parallel的结合使用。但是我们可以使用auto来进行简化，具体可以参考[强大的async.auto](https://blog.csdn.net/q3585914/article/details/68923994),注意，示例中的results和callback写反了。
