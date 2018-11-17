@@ -305,3 +305,23 @@ hideAelTop:function(e,at,o){
 5.obj.constructor===Array   //true  
 - 判断一个对象是否是函数  
 console.log(Object.prototype.toString.call(obj)==='[object Function]')    //true或false   
+# ajax提交form表单  
+- 自己构造一个form表单来进行提交  
+```JS
+let form=new FormData();//这里声明一个form的表单数据
+form.append("name","test");//设置参数
+ let option={
+                url:urlFilter.getUrl("sendImg"),
+                type:"POST",
+                dataType:"json",
+                data:form
+            };
+            systemTool.tpAjaxData(option);
+```  
+上面的例子就是一个ajax提交form表单的例子了。   
+- 可以将页面已有的form表单进行ajax提交  
+```JS
+let form=new FormData(document.getElementById("img_form"));
+```  
+这样就可以了，其他使用与上面类似。  
+其实在用form处理，一般是有其他的地方需要处理，如文件的处理。将文件控件设置在form表单里，提交时，spring mvc后台对文件的处理（参考我的博客）。
