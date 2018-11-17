@@ -324,4 +324,29 @@ form.append("name","test");//设置参数
 let form=new FormData(document.getElementById("img_form"));
 ```  
 这样就可以了，其他使用与上面类似。  
-其实在用form处理，一般是有其他的地方需要处理，如文件的处理。将文件控件设置在form表单里，提交时，spring mvc后台对文件的处理（参考我的博客）。
+其实在用form处理，一般是有其他的地方需要处理，如文件的处理。将文件控件设置在form表单里，提交时，spring mvc后台对文件的处理（参考我的博客）。  
+# js将base64转换为图片文件（自己有些疑问，我将base64转换成图片文件上传到服务器生成的文件，图片无法查看）  
+```JS
+base64ToBlob(imgUrlData,type){
+            let arr=imgUrlData.split(",");
+            let mime=arr[0].match(/:(.*?);/)[1] || type;
+            let bytes=window.atob(arr[1]);
+            let arrayBuffer=new ArrayBuffer(bytes.length);
+            let unit8Array=new Uint8Array(arrayBuffer);
+            for(let i=0;i<bytes.length;i++){
+                unit8Array[i]=bytes.charCodeAt[i];
+            }
+            return new File([arrayBuffer],"test",{
+                type:mime
+            });
+        }
+```
+imgUrlData这是base64的字符串。match这个方法使用的少，正则表达式也不是很明白。总之上面方法很多都是第一次见到，不是很理解。  
+[match的使用说明](http://www.w3school.com.cn/js/jsref_match.asp)  
+> 注意match使用中，使用/g和不使用的区别，在match中表达式使用了（），但是没有使用/g，那么会继续找（）括号里的子表达式匹配。  
+
+[Javascript原生base64编码解码函数btoa(atob)用法详解](https://blog.lyz810.com/article/2016/07/javascript-base64-encode-and-decode/)  
+可以将base64字符串还原成二进制格式（通常是原始的字符串，JavaScript中字符串就是一种序列化的二进制数据）  
+[ArrayBuffer说明](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)  
+ArrayBuffer这个真不知道使用情况。  
+如标题的问题，上传后服务器生成的图片无法查看，感觉这个js转的图片文件有问题，因为在服务器上打印二进制的json字符，都是一个A，大串的。有人可以告知吗？  
