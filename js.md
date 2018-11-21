@@ -325,6 +325,12 @@ let form=new FormData(document.getElementById("img_form"));
 ```  
 这样就可以了，其他使用与上面类似。  
 其实在用form处理，一般是有其他的地方需要处理，如文件的处理。将文件控件设置在form表单里，提交时，spring mvc后台对文件的处理（参考我的博客）。  
+*注意*  
+在文件请求的ajax中option中要加上这两项才可以正常请求，否则会有问题（经验,可以查看百度，两项配置的作用）  
+```JS
+processData:false,
+contentType:false,
+```
 # js将base64转换为图片文件（自己有些疑问，我将base64转换成图片文件上传到服务器生成的文件，图片无法查看）  
 ```JS
 base64ToBlob(imgUrlData,type){
