@@ -356,3 +356,136 @@ imgUrlData这是base64的字符串。match这个方法使用的少，正则表�
 [ArrayBuffer说明](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer)  
 ArrayBuffer这个真不知道使用情况。  
 如标题的问题，上传后服务器生成的图片无法查看，感觉这个js转的图片文件有问题，因为在服务器上打印二进制的json字符，都是一个A，大串的。有人可以告知吗？  
+# this指针  
+[快速理解JavaScript中this的用法与陷阱](https://segmentfault.com/a/1190000004580525)  
+JS属于运行期绑定，所以导致this的含义在运行过程中可能有多种变化。this和它声明环境无关，而完全取决于他的执行环境。  
+```js
+var name = '罗恩';
+var aaa = {
+    name: '哈利',
+    say: function () {
+        console.log(this.name);
+    }
+}
+
+var bbb = {
+    name: '赫敏',
+    say: aaa.say
+}
+
+var ccc = aaa.say;
+
+aaa.say();    //哈利
+bbb.say();    //赫敏
+ccc();        //罗恩
+```  
+上面的代码执行结果，自己思考（不懂参考链接文档，应该不需要参考吧）  
+*特殊的setTimeout 和 setInterval*  
+```js
+var name = '罗恩';
+var aaa = {
+    name: '哈利',
+    say: function () {
+        setTimeout(function(){
+            console.log(this.name);
+        },1000);
+    }
+}
+var bbb = {
+    name: '赫敏',
+    say: aaa.say
+}
+var ccc = aaa.say;
+aaa.say();    //
+bbb.say();    //
+ccc();        //
+```  
+三次输出的结果都是罗恩，这里就是解释了“this和它声明环境无关，而完全取决于他的执行环境”，setTimeout使里面的函数进行了异步执行，在执行的过程中，this的指向已经不是原有的对象了，而是window，所以输出了三个罗恩。想要预期结果的输出，可以做如下修改。  
+```js
+var name = '罗恩';
+var aaa = {
+    name: '哈利',
+    say: function () {
+        let that=this;
+        setTimeout(function(){
+            console.log(that.name);
+        },1000);
+    }
+}
+
+var bbb = {
+    name: '赫敏',
+    say: aaa.say
+}
+
+var ccc = aaa.say;
+
+aaa.say();    //哈利
+bbb.say();    //赫敏
+ccc();        //罗恩
+```
+另外一种修改方法：  
+```js
+var name = '罗恩';
+var aaa = {
+    name: '哈利',
+    say: function () {
+        setTimeout(()=>{
+            console.log(this.name);
+        },1000);
+    }
+}
+
+var bbb = {
+    name: '赫敏',
+    say: aaa.say
+}
+
+var ccc = aaa.say;
+
+aaa.say();    //哈利
+bbb.say();    //赫敏
+ccc();        //罗恩
+```  
+可以看到里面使用了es6的箭头函数。箭头函数中的this，指向与一般function定义的函数不同。  
+箭头函数this的定义：箭头函数中的this是在定义函数的时候绑定，而不是在执行函数的时候绑定。  
+```js
+var x=11;
+var obj={
+  x:22,
+  say:function(){
+    console.log(this.x)
+  }
+}
+obj.say();
+//console.log输出的是22
+```
+```js
+var x=11;
+var obj={
+ x:22,
+ say:()=>{
+   console.log(this.x);
+ }
+}
+obj.say();
+//输出的值为11
+```  
+从上面的两段代码和结果，可以看出在普通函数里this是在运行时绑定的，obj.say()执行时，方法里的this指向的是obj。而箭头函数的this是在定义时绑定的，即在声明obj对象时，对象里的this就绑定了window。  
+*如何解释箭头函数的this是在定义时绑定的*  
+> 所谓的定义时候绑定，就是this是继承自父执行上下文中的this，比如这里的箭头函数中的this.x，箭头函数本身与say平级以key:value的形式，也就是箭头函数本身所在的对象为obj，而obj的父执行上下文就是window，因此这里的this.x实际上表示的是window.x，因此输出的是11。  
+
+来看看下面的一种特殊情况  
+```js
+var a=11
+function test1(){
+  this.a=22;
+  let b=function(){
+    console.log(this.a);
+  };
+  b();
+}
+var x=new test1();
+//输出11
+```
+这段代码的输出结果应该不意外吧。继续下面的代码  
