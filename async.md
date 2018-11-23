@@ -74,4 +74,35 @@ function myLastFunction(arg1, callback) {
 [Nodejs异步流程控制Async](http://blog.fens.me/nodejs-async/)  
 
 # 复杂的逻辑处理  
-在一些复杂的逻辑处理中，有些地方需要并行处理，有些地方需要串行处理。这样在实际项目中经常遇到，一般使用waterfall和parallel的结合使用。但是我们可以使用auto来进行简化，具体可以参考[强大的async.auto](https://blog.csdn.net/q3585914/article/details/68923994),注意，示例中的results和callback写反了。
+在一些复杂的逻辑处理中，有些地方需要并行处理，有些地方需要串行处理。这样在实际项目中经常遇到，一般使用waterfall和parallel的结合使用。但是我们可以使用auto来进行简化，具体可以参考[强大的async.auto](https://blog.csdn.net/q3585914/article/details/68923994),注意，示例中的results和callback写反了。  
+下面给个多个async配合使用的例子（这个例子其实不太好）  
+```JS
+let async=require("async");
+            async.waterfall([callback=>{
+                let funcArr=["getSubSystemLi","getDcnLi","getListIdLi","getMetricIdLi","getIpLi","getAlertLevelLi","getAlertCiTypeLi"];
+                for(let i=0;i<funcArr.length;i++){
+                    topBar[funcArr[i]](value);
+                    if($(".top-search-ul").find("li").length > 0){
+                        break;
+                    }
+                }
+                callback(0);
+            }],(result,err)=>{
+                async.waterfall([callback=>{
+                    if($(".top-search-ul").find("li").length === 0){
+                        topBar.getUserLi(value,callback);
+                    }
+                    else{
+                        callback(0);
+                    }
+               }],(result1,err1)=>{
+                   if($(".top-search-ul").find("li").length === 0){
+                       topBar.getAlertTitleLi();
+                   }
+                   let $topSearchUl=$(".top-search-ul");
+                   $topSearchUl.show().find("li").eq(0).addClass("li-bgc");
+                   topBar.bindEvent();
+                   topBar.keydownCommonFunc();
+               })
+            });
+```
