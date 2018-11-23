@@ -524,3 +524,6 @@ var x=new test2();
 
 [深入理解ES6箭头函数中的this](https://zhuanlan.zhihu.com/p/26475137)  
 
+# apply、call   
+[apply、call](https://www.cnblogs.com/coco1s/p/4833199.html)
+在 javascript 中，call 和 apply 都是为了改变某个函数运行时的上下文（context）而存在的，换句话说，就是为了改变函数体内部 this 的指向。JavaScript 的一大特点是，函数存在「定义时上下文」和「运行时上下文」以及「上下文是可以改变的」这样的概念。使用这两个函数时，一定要清楚this是如何指向谁的。参考链接，知道如何使用call 和apply ，知道两者之间传参的区别，知道何种情况下选择哪个方法，知道那些场景下使用这两函数。
