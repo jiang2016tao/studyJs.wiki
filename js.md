@@ -483,9 +483,44 @@ function test1(){
   let b=function(){
     console.log(this.a);
   };
-  b();
+  b();//输出11
+  this.test=function(){
+      console.log(this.a);
+  }
+  this.test();//输出22
 }
 var x=new test1();
-//输出11
 ```
-这段代码的输出结果应该不意外吧。继续下面的代码  
+这里执行b()并没有给定一个对象，所以默认的是window对象，所以输出的是11； this.test()的执行，那是因为对函数的调用制定了this。
+继续下面的代码  
+```js
+var a=11
+var obj={
+    a:33,
+    testObj:function(){
+        this.a=22;
+        let b=function(){
+        console.log(this.a);
+      };
+      b();
+    }
+};
+obj.testObj();
+```
+即便是这样，结果输出还是11。this跟函数在哪里定义没有半毛钱关系，函数在哪里调用才决定了this到底引用的是啥。也就是说this跟函数的定义没关系，跟函数的执行有大大的关系。所以，记住，“函数在哪里调用才决定了this到底引用的是啥”。[this在function的误解](https://www.cnblogs.com/Logo-TPM/p/6485092.html)。像上面这两种方法要先记住，再理解。
+```js
+var a=11;
+function test2(){
+  this.a=22;
+  let b=()=>{console.log(this.a)}
+  b();
+}
+var x=new test2();
+//输出22
+```
+有这样的一种理解：箭头函数中定义的时候绑定this的具体含义，应该继承的是父执行上下文里面的this，切忌是父执行上下文！！！这样就很多箭头函数中的指向不明确就迎刃而解了。  
+*注意*
+> 声明一个普通的对象（非函数）是没有执行上下文的  
+
+[深入理解ES6箭头函数中的this](https://zhuanlan.zhihu.com/p/26475137)  
+
