@@ -529,7 +529,33 @@ var x=new test2();
 在 javascript 中，call 和 apply 都是为了改变某个函数运行时的上下文（context）而存在的，换句话说，就是为了改变函数体内部 this 的指向。JavaScript 的一大特点是，函数存在「定义时上下文」和「运行时上下文」以及「上下文是可以改变的」这样的概念。使用这两个函数时，一定要清楚this是如何指向谁的。参考链接，知道如何使用call 和apply ，知道两者之间传参的区别，知道何种情况下选择哪个方法，知道那些场景下使用这两函数。  
 # js正则表达式  
 [js正则表达式及test、exec、match和replace方法使用，零宽断言](https://www.cnblogs.com/chenmeng0818/p/6370819.html)  
+之前只使用了一些简单的正则表达式，test和replace的最基本的用法，甚至连在字符串中取个数字都是用split分割来获取，典型的metricId的获取；看完这篇文章感觉自己太low了，并且解决了自己对(?:)和之前在看其他代码match方法使用的不解。  
 ## 正则表达式的创建方式  
 - 字面量创建方式  
 - 实例创建方式  
 > var reg = /pattern/flags  
+// 字面量创建方式  
+var reg = new RegExp(pattern,flags);  
+//实例创建方式  
+>> pattern:正则表达式  
+ flags:标识(修饰符)  
+标识主要包括：   
+1. i 忽略大小写匹配  
+2. m 多行匹配，即在到达一行文本末尾时还会继续寻常下一行中是否与正则匹配的项  
+3. g 全局匹配 模式应用于所有字符串，而非在找到第一个匹配项时停止  
+
+*字面量创建方式和构造函数创建方式的区别*  
+1.字面量创建方式不能进行字符串拼接，实例创建方式可以  
+```js
+var regParam = 'cm';
+var reg1 = new RegExp(regParam+'1');
+var reg2 = /regParam/;
+console.log(reg1);  //   /cm1/
+console.log(reg2);  //  /regParam/
+```
+2.字面量创建方式特殊含义的字符不需要转义，实例创建方式需要转义  
+```js
+var reg1 = new RegExp('\d');  //    /d/ 
+var reg2 = new RegExp('\\d')  //   /\d/
+var reg3 = /\d/;              //  /\d/
+```
