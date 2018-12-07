@@ -559,3 +559,55 @@ var reg1 = new RegExp('\d');  //    /d/
 var reg2 = new RegExp('\\d')  //   /\d/
 var reg3 = /\d/;              //  /\d/
 ```
+- 元字符  
+代表特殊含义的元字符  
+> \d : 0-9之间的任意一个数字  \d只占一个位置  
+> \w : 数字，字母 ，下划线 0-9 a-z A-Z _  
+> \s : 空格或者空白等  
+> \D : 除了\d  
+> \W : 除了\w  
+> \S : 除了\s  
+> . : 除了\n之外的任意一个字符  
+> \ : 转义字符  
+> | : 或者  
+> () : 分组  
+> \n : 匹配换行符  
+> \b : 匹配边界 字符串的开头和结尾 空格的两边都是边界 => 不占用字符串位数  
+> ^ : 限定开始位置 => 本身不占位置  
+> $ : 限定结束位置 => 本身不占位置  
+> [a-z] : 任意字母 []中的表示任意一个都可以  
+> [^a-z] : 非字母 []中^代表除了  
+> [abc] : abc三个字母中的任何一个 [^abc]除了这三个字母中的任何一个字符  
+
+代表次数的量词元字符  
+> * : 0到多个  
+> + : 1到多个  
+> ? : 0次或1次 可有可无  
+> {n} : 正好n次；  
+> {n,} : n到多次  
+> {n,m} : n次到m次  
+
+- 分组  
+只要正则中出现了小括号那么就会形成一份分组  
+只要有分组，exec(match)和replace中的结果就会发生改变  
+分组的引用(重复子项):只要在正则中出现了括号就会形成一个分组，我们可以通过\n (n是数字代表的是第几个分组)来引用这个分组，第一个小分组我们可以用\1来表示  
+例如：求出这个字符串'abAAbcBCCccdaACBDDabcccddddaab'中出现最多的字母,并求出出现多少次(忽略大小写)。  
+```js
+var str = 'abbbbAAbcBCCccdaACBDDabcccddddaab';
+//将相同的字符弄在一起
+    str = str.toLowerCase().split('').sort(function(a,b){return a.localeCompare(b)}).join('');
+
+    var reg = /(\w)\1+/ig;
+    var maxStr = '';
+    var maxLen = 0;
+    str.replace(reg,function($0,$1){
+        var regLen = $0.length;
+        if(regLen>maxLen){
+            maxLen = regLen;
+            maxStr = $1;
+        }else if(maxLen == regLen){
+            maxStr += $1;
+        }
+    })
+    console.log(`出现最多的字母是${maxStr},共出现了${maxLen}次`)
+```
