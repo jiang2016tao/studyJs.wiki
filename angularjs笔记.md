@@ -135,6 +135,59 @@ on-finish-render="ngRepeatFinished"
             getUserName(-10);
         });
 ```
+上面的例子是使用指令来增加页面的水印，在单循环列表的页面上是没有问题的，但是在多重循环的页面上就会出现问题。如下  
+```html
+<div ng-repeat="func in functions"  on-finish-render style="margin-bottom: 60px">
+        <div class="report-header">
+            <div>
+                {{func.name}}
+            </div>
+        </div>
+
+        <div class="report-body container" style="margin-top: 10px">
+            <div class="row" ng-repeat="(index,value) in func.colTitles" style="padding: 5px 0" ng-style="{'background-color':((tabIndex==0&&(index==4||index==7))||((tabIndex==1||tabIndex==2)&&index==11))?'#ddcccc':''}">
+                <div class="col-xs-6" style="padding-right: 0">
+                    <label>{{value}}</label>
+                </div>
+                <div class="col-xs-6">
+                    {{func.colValues[index]}}
+                </div>
+            </div>
+        </div>
+    </div>
+```
+如上面的代码，页面前半部分有水印，后面就没有来，定位发现，angluarjs绘制是先绘制外层的循环，当外层的循环绘制完成后，才会再去绘制里面的的子循环。由于我们的指令on-finish-render放在外层循环里，所以外层循环完后就触发指令，这时获取的高度就会不对，绘制的水印也会出现问题。修改后代码：  
+```html
+<div ng-repeat="func in functions" style="margin-bottom: 60px">
+        <div class="report-header">
+            <div>
+                {{func.name}}-{{$last}}
+            </div>
+        </div>
+
+        <div ng-if="$last" class="report-body container" style="margin-top: 10px">
+            <div class="row" ng-repeat="(index,value) in func.colTitles" on-finish-render style="padding: 5px 0" ng-style="{'background-color':((tabIndex==0&&(index==4||index==7))||((tabIndex==1||tabIndex==2)&&index==11))?'#ddcccc':''}">
+                <div class="col-xs-6" style="padding-right: 0">
+                    <label>{{value}}</label>
+                </div>
+                <div class="col-xs-6">
+                    {{func.colValues[index]}}
+                </div>
+            </div>
+        </div>
+        <div ng-if="!$last" class="report-body container" style="margin-top: 10px">
+            <div class="row" ng-repeat="(index,value) in func.colTitles" style="padding: 5px 0" ng-style="{'background-color':((tabIndex==0&&(index==4||index==7))||((tabIndex==1||tabIndex==2)&&index==11))?'#ddcccc':''}">
+                <div class="col-xs-6" style="padding-right: 0">
+                    <label>{{value}}</label>
+                </div>
+                <div class="col-xs-6">
+                    {{func.colValues[index]}}
+                </div>
+            </div>
+        </div>
+    </div>
+```
+将水印代码放在外层最后一个的子循环里。  
 ## <code>ng-init</code>  
 这个是可以在任意标签声明变量赋值的，但是为什么我声明一个对象数组，就是不会显示，郁闷。代码如下：   
 ```html
