@@ -194,4 +194,12 @@ overflow:hidden属性相当于是让父级紧贴内容，这样即可紧贴其�
 z-index不起作用的三种情况：  
 1、父标签 position属性为relative；  
 2、问题标签无position属性（不包括static）；  
-3、问题标签含有浮动(float)属性。（我的问题就是标签下的子标签有些是float的）
+3、问题标签含有浮动(float)属性。（我的问题就是标签下的子标签有些是float的）  
+# CSS奇淫技巧  
+## 在公众号中，有些页面会时不时地可以左右拉动，刚开始以为是bootstrap地row样式影响了（因为row样式的margin左右是-15）,之前有些页面的将margin设为0，解决过类似的问题。今天发现并不是这个问题，有一方面的问题更可疑，那就是内容撑破容器，没有换行。需要给内容过多地方添加自动换行的属性word-wrap: break-word;  
+```css
+.row {
+  margin-right: -15px;
+  margin-left: -15px;
+}
+```
