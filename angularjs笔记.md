@@ -93,7 +93,7 @@ ui-select的使用可以参考：https://github.com/angular-ui/ui-select/wiki/ui
                     </ui-select>
 
 ```
-*在使用ui-select时，有些是固定的ng-model="sort.selected"哲理sort对象里的selected是固定的写法。*  
+*在使用ui-select时，有些是固定的ng-model="sort.selected"这里sort对象里的selected是固定的写法。*  
 还有对选项的分组处理，第一次我做了，但是没生效，只是一个简单的错误（没有加单引号）。在ui-select-choices里添加group-by属性  
 ```html
 <ui-select-choices group-by="'groupName'" title="选择指标" repeat="metricCode in metricCodes | propsFilter: {name: $select.search}">
