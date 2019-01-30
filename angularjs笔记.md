@@ -77,6 +77,7 @@ ng-bind-html和ng-bind从字面意就可以看出来，前者可以针对html的
          <div ng-bind-html="subSystem.subSystemName+'('+subSystem.subSystemId+')'|highlight:$select.search"style="display:inline-block;"></div>
 </ui-select-choices>    
 ```  
+# ui-select  
 ui-select的使用可以参考：https://github.com/angular-ui/ui-select/wiki/ui-select  
 例如：我不想出现搜索框的，可以在标签里加search-enabled="false"。示例代码：  
 ```html
@@ -91,6 +92,13 @@ ui-select的使用可以参考：https://github.com/angular-ui/ui-select/wiki/ui
                         </ui-select-choices>
                     </ui-select>
 
+```
+*在使用ui-select时，有些是固定的ng-model="sort.selected"哲理sort对象里的selected是固定的写法。*  
+还有对选项的分组处理，第一次我做了，但是没生效，只是一个简单的错误（没有加单引号）。在ui-select-choices里添加group-by属性  
+```html
+<ui-select-choices group-by="'groupName'" title="选择指标" repeat="metricCode in metricCodes | propsFilter: {name: $select.search}">
+                        <div style="display:inline-block;">{{metricCode.name}}</div>
+                    </ui-select-choices>
 ```
 ## angularjs的$on、$emit、$broadcast  
 如何在作用域之间通信呢？  
