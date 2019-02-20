@@ -327,3 +327,44 @@ ng-click="refresh(key)"；同样我们也可以给属性加上$scope里的值，
 ![image](https://github.com/jiang2016tao/studyJs/blob/master/wikiImg/angluar_debug.png)  
 从上图中可以看出属性id已经成功的将值写入了，但是ng-click="refresh(key)"依然没有变化，当初的我以为应该是ng-click="refresh(107450600)"，就是key会转化成相应的数字，还以为不是这样传值的，结果debug后在js函数里获取的是正确的，最终确认是这样的
 只是前台的html让人误解了。  
+# angularjs使用highchart  
+使用我们需要引用highcharts-ng.js  
+```html
+<script src="js/highcharts-ng.js"></script>
+```
+在模块里引用  
+```js
+var app = angular.module('myApp', ['ui.router', 'ui.select',"highcharts-ng"]);
+```
+在html里使用  
+```html
+<highchart style="height:250px;display:block;" config="chartConfig"></highchart>
+```
+其中chartConfig是$scope里拼接好生成图的json对象。在这里主要说说饼图与不使用angular的区别。
+```js
+plotOptions: {
+            pie: {
+                allowPointSelect: true,
+                cursor: 'pointer',
+                dataLabels: {
+                    enabled: true,
+                    format: '<b>{point.y}</b> 占比: {point.percentage:.1f} %',
+                    distance:15
+                }
+            },
+            series:{
+                animation:false
+            }
+        },
+```
+在普通里，我们这样设置就可以控制饼图的图例的显示了；但是在angular这样设置是不行的，它需要设置在每个数据的点里（如下）  
+```js
+pieSerie.data.push({
+                name:alarm.statisticsName,
+                y:alarm.counts,
+                color:COLORS[i],
+                dataLabels: {
+                    format: '<b>{point.y}</b> 占比: {point.percentage:.1f} %',
+                }
+            });
+```
