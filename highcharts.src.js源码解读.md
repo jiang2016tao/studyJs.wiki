@@ -26,7 +26,11 @@ var glob = typeof win === 'undefined' ? window : win
 ```js
 var glob = win?win:window
 ```
-*注意上面两种方法的区别* [js中typeof用法详细介绍](https://blog.csdn.net/z18842589113/article/details/53315910)
+*注意上面两种方法的区别* [js中typeof用法详细介绍](https://blog.csdn.net/z18842589113/article/details/53315910)  
+```js
+userAgent = glob.navigator && glob.navigator.userAgent
+```
+记住上面的这种写法，之前一直以为不可以这样写。在实际代码里有很多地方可以这样写的，方便、节省空间。
 # highchart问题  
 ## 报错Highcharts error #12: www.highcharts.com/errors/12  
 之前使用highchart是没什么问题的。最近优化需求，需要根据业务逻辑在图上部分线段的颜色不同来展示。使用了如下的代码格式：
