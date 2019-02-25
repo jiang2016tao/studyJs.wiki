@@ -17,7 +17,16 @@
     return Highcharts;
 }));
 ```
-但是这两种的写法，我认为是一样的。实验证明都是即时执行的。
+但是这两种的写法，我认为是一样的。实验证明都是即时执行的。  
+发现很多插件的源码里都喜欢这样：
+```js
+var glob = typeof win === 'undefined' ? window : win
+```
+而在平时的代码里，我更倾向于这样写：
+```js
+var glob = win?win:window
+```
+*注意上面两种方法的区别* [js中typeof用法详细介绍](https://blog.csdn.net/z18842589113/article/details/53315910)
 # highchart问题  
 ## 报错Highcharts error #12: www.highcharts.com/errors/12  
 之前使用highchart是没什么问题的。最近优化需求，需要根据业务逻辑在图上部分线段的颜色不同来展示。使用了如下的代码格式：
