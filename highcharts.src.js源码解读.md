@@ -8,6 +8,16 @@
 });
 ```
 声明静态模式，及时执行函数体。  
+发现源码并不是上面的格式，而是：
+```js
+(function(root,factory){}(typeof window !='undefined' ? window:this,function(win){
+    /**
+     * 省去实现代码
+     */
+    return Highcharts;
+}));
+```
+但是这两种的写法，我认为是一样的。实验证明都是即时执行的。
 # highchart问题  
 ## 报错Highcharts error #12: www.highcharts.com/errors/12  
 之前使用highchart是没什么问题的。最近优化需求，需要根据业务逻辑在图上部分线段的颜色不同来展示。使用了如下的代码格式：
