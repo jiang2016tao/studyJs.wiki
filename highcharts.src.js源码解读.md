@@ -30,7 +30,12 @@ var glob = win?win:window
 ```js
 userAgent = glob.navigator && glob.navigator.userAgent
 ```
-记住上面的这种写法，之前一直以为不可以这样写。在实际代码里有很多地方可以这样写的，方便、节省空间。
+记住上面的这种写法，之前一直以为不可以这样写。在实际代码里有很多地方可以这样写的，方便、节省空间。  
+先定义Highcharts的大致内容，包含浏览器和创建svg等。
+```js
+return (H.keysPolyfill || Object.keys).call(undefined, obj);
+```
+上面的代码可以获取obj对象里的所有属性，这个很有用。在项目中，有可能需要获取对象里的属性的集合数组。
 # highchart问题  
 ## 报错Highcharts error #12: www.highcharts.com/errors/12  
 之前使用highchart是没什么问题的。最近优化需求，需要根据业务逻辑在图上部分线段的颜色不同来展示。使用了如下的代码格式：
