@@ -35,7 +35,33 @@ userAgent = glob.navigator && glob.navigator.userAgent
 ```js
 return (H.keysPolyfill || Object.keys).call(undefined, obj);
 ```
-上面的代码可以获取obj对象里的所有属性，这个很有用。在项目中，有可能需要获取对象里的属性的集合数组。
+上面的代码可以获取obj对象里的所有属性，这个很有用。在项目中，有可能需要获取对象里的属性的集合数组。   
+里面的一些公用方法，对我们以后项目的编写也是很有帮助的。  
+判断变量是否是字符串：
+```js
+H.isString = function (s) {
+		    return typeof s === 'string';
+		};
+```
+判断变量是否是数组：
+```js
+H.isArray = function (obj) {
+		    var str = Object.prototype.toString.call(obj);
+		    return str === '[object Array]' || str === '[object Array Iterator]';
+		};
+```
+判断变量是否是对象：
+```js
+H.isObject = function (obj, strict) {
+		    return !!obj && typeof obj === 'object' && (!strict || !H.isArray(obj));
+		};
+```
+判断变量是否是html 的dom节点标签：
+```js
+H.isDOMElement = function (obj) {
+		    return H.isObject(obj) && typeof obj.nodeType === 'number';
+		};
+```
 # highchart问题  
 ## 报错Highcharts error #12: www.highcharts.com/errors/12  
 之前使用highchart是没什么问题的。最近优化需求，需要根据业务逻辑在图上部分线段的颜色不同来展示。使用了如下的代码格式：
