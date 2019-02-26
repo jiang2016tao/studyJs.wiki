@@ -62,6 +62,30 @@ H.isDOMElement = function (obj) {
 		    return H.isObject(obj) && typeof obj.nodeType === 'number';
 		};
 ```
+[JavaScript Infinity 属性](http://www.w3school.com.cn/js/jsref_infinity.asp)判断变量是否是数字：
+```js
+H.isNumber = function (n) {
+		    return typeof n === 'number' && !isNaN(n) && n < Infinity && n > -Infinity;
+		};
+```
+移除数组中的某项元素：
+```js
+H.erase = function (arr, item) {
+		    var i = arr.length;
+		    while (i--) {
+		        if (arr[i] === item) {
+		            arr.splice(i, 1);
+		            break;
+		        }
+		    }
+		};
+```
+变量是否定义：
+```js
+H.defined = function (obj) {
+		    return obj !== undefined && obj !== null;
+		};
+```
 # highchart问题  
 ## 报错Highcharts error #12: www.highcharts.com/errors/12  
 之前使用highchart是没什么问题的。最近优化需求，需要根据业务逻辑在图上部分线段的颜色不同来展示。使用了如下的代码格式：
