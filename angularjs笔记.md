@@ -369,4 +369,11 @@ pieSerie.data.push({
             });
 ```
 # angularjs $scope数据外层的访问  
-在项目中我们的首页是一个，通过url路径跳转到不同的页面，但是页面的标题都要随之变化。在angularjs里，我居然采用下面
+在项目中我们的首页是一个，通过url路径跳转到不同的页面，但是页面的标题都要随之变化。在angularjs里，我居然采用下面代码来实现  
+```js
+$("title").text("相同进程对比");
+```
+当时就因为哪个title标签在ng-controller的控制之外，我不知道该如何对其进行控制，所以才采用了jquery这种粗劣的方式来解决问题的。  
+angularjs可以有以下两种方式来解决这个问题：  
+> 1.html采用如下方式：<title ng-bind="$root.pageTitle"></title>，这样我们可以在ｃｏｎｔｒｏｌｌｅｒ中通过$scope.$root.pageTitle="ｔｅｓｔ";这样来赋值。　　
+>　２.html采用如下方式：<title ng-bind="pageTitle"></title>，这样我们在ｃｏｎｔｒｉｌｌｅｒ中引入父的ｓｃｏｐｅ（＄ｒｏｏｔＳｃｏｐｅ），$rootScope.pageTitle="ｔｅｓｔ1";ｚｈｅｙａｎｇ
