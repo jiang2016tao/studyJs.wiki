@@ -376,4 +376,6 @@ $("title").text("相同进程对比");
 当时就因为哪个title标签在ng-controller的控制之外，我不知道该如何对其进行控制，所以才采用了jquery这种粗劣的方式来解决问题的。  
 angularjs可以有以下两种方式来解决这个问题：  
 > 1.html采用如下方式：<title ng-bind="$root.pageTitle"></title>，这样我们可以在ｃｏｎｔｒｏｌｌｅｒ中通过$scope.$root.pageTitle="ｔｅｓｔ";这样来赋值。　　
->　２.html采用如下方式：<title ng-bind="pageTitle"></title>，这样我们在ｃｏｎｔｒｉｌｌｅｒ中引入父的ｓｃｏｐｅ（＄ｒｏｏｔＳｃｏｐｅ），$rootScope.pageTitle="ｔｅｓｔ1";ｚｈｅｙａｎｇ
+>　２.html采用如下方式：<title ng-bind="pageTitle"></title>，这样我们在ｃｏｎｔｒｉｌｌｅｒ中引入父的ｓｃｏｐｅ（＄ｒｏｏｔＳｃｏｐｅ），$rootScope.pageTitle="ｔｅｓｔ1";这样来赋值。　　
+
+参考［作用域1.0］（https://blog.csdn.net/qq_17371033/article/details/44182173）　　　［深入理解AngularJS内部机制］（http://eavae.github.io/language/javascript/2015/04/16/angularjs-internals-in-depth.html）
