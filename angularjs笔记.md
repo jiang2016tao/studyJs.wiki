@@ -368,3 +368,5 @@ pieSerie.data.push({
                 }
             });
 ```
+# angularjs $scope数据外层的访问  
+在项目中我们的首页是一个，通过url路径跳转到不同的页面，但是页面的标题都要随之变化。在angularjs里，我居然采用下面
