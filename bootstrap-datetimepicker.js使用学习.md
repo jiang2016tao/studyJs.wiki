@@ -131,3 +131,7 @@ $('.datepicker').on("changeDate",function(e){
             }
         });
 ```
+注意，设置时间值的方法有所不同，其他的估计也会有类似的：  
+```js
+$startTime.data("datepicker").setDates(new Date());
+```
