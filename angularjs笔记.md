@@ -380,4 +380,4 @@ angularjs可以有以下两种方式来解决这个问题：
 
 参考［作用域1.0］（https://blog.csdn.net/qq_17371033/article/details/44182173）　　　［深入理解AngularJS内部机制］（http://eavae.github.io/language/javascript/2015/04/16/angularjs-internals-in-depth.html）  
 # ng-infinite-scroll使用  
-今天在使用该插件的时候，发现
+今天在使用该插件的时候，发现没有效果，主要是
