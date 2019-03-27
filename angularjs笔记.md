@@ -378,4 +378,6 @@ angularjs可以有以下两种方式来解决这个问题：
 > 1.html采用如下方式：<title ng-bind="$root.pageTitle"></title>，这样我们可以在ｃｏｎｔｒｏｌｌｅｒ中通过$scope.$root.pageTitle="ｔｅｓｔ";这样来赋值。　　
 >　２.html采用如下方式：<title ng-bind="pageTitle"></title>，这样我们在ｃｏｎｔｒｉｌｌｅｒ中引入父的ｓｃｏｐｅ（＄ｒｏｏｔＳｃｏｐｅ），$rootScope.pageTitle="ｔｅｓｔ1";这样来赋值。　　
 
-参考［作用域1.0］（https://blog.csdn.net/qq_17371033/article/details/44182173）　　　［深入理解AngularJS内部机制］（http://eavae.github.io/language/javascript/2015/04/16/angularjs-internals-in-depth.html）
+参考［作用域1.0］（https://blog.csdn.net/qq_17371033/article/details/44182173）　　　［深入理解AngularJS内部机制］（http://eavae.github.io/language/javascript/2015/04/16/angularjs-internals-in-depth.html）  
+# ng-infinite-scroll使用  
+今天在使用该插件的时候，发现
