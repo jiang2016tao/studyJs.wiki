@@ -610,4 +610,19 @@ var str = 'abbbbAAbcBCCccdaACBDDabcccddddaab';
         }
     })
     console.log(`出现最多的字母是${maxStr},共出现了${maxLen}次`)
+```   
+
+st=>start: 用户登陆
+op=>operation: 登陆操作
+cond=>condition: 登陆成功 Yes or No?
+e=>end: 进入后台
+
+st->op->cond
+cond(yes)->e
+cond(no)->op    
+
+```seq
+A->B: Message
+B->C: Message
+C->A: Message
 ```
